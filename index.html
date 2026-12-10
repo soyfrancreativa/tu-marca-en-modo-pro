@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>TU MARCA, EN MODO PRO — Capacitación online en vivo · 21 de diciembre 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --purple-950:#24084d; --purple-900:#34106b; --purple-800:#44188c; --purple-700:#5b21b6; --purple-600:#6d28d9; --purple-100:#ede9fe; --purple-50:#f5f0ff;
+  --beige-50:#fffaf0; --beige-100:#fdf3df; --beige-200:#f7e8c9; --beige-300:#ecd9ae;
+  --yellow:#ffc81a; --yellow-dark:#e6a800; --yellow-soft:#fff3c4;
+  --ink:#211338; --ink-soft:#4a3f63; --white:#ffffff;
+  --bg:var(--beige-50); --surface:#ffffff; --surface-2:var(--beige-100);
+  --text:var(--ink); --muted:var(--ink-soft); --line:#e9ddc6;
+  --radius:20px; --radius-sm:14px;
+  --shadow:0 10px 30px rgba(36,8,77,.10); --shadow-lg:0 18px 44px rgba(36,8,77,.16);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#180a33; --surface:#241145; --surface-2:#2d1757; --text:#f7f0ff; --muted:#cfc3e8; --line:#3d256b; --shadow:0 10px 30px rgba(0,0,0,.35); --shadow-lg:0 18px 44px rgba(0,0,0,.45); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Montserrat',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:900;letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,4.5vw,2.6rem)}
+h3{font-size:1.15rem}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 26px;border-radius:999px;font-weight:800;font-size:1rem;text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease, box-shadow .15s ease;text-align:center}
+.btn:active{transform:scale(.98)}
+.btn-wa{background:#22c55e;color:#fff;box-shadow:0 10px 24px rgba(34,197,94,.35)}
+.btn-wa:hover{background:#16a34a}
+.btn-yellow{background:var(--yellow);color:#2b1600;box-shadow:0 10px 24px rgba(255,200,26,.35)}
+.btn-yellow:hover{background:#ffd43b}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
+.btn-ghost:hover{border-color:#fff}
+.btn-purple{background:var(--purple-700);color:#fff}
+.btn-purple:hover{background:var(--purple-800)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-weight:700;font-size:.85rem;line-height:1.2}
+.section{padding:64px 0}
+.section-head{max-width:760px;margin-bottom:32px}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.section-head p.lead{margin-top:14px;font-size:1.08rem;color:var(--muted);font-weight:500}
+.tag{display:inline-block;background:var(--purple-100);color:var(--purple-800);font-weight:800;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:7px 12px;border-radius:999px;margin-bottom:14px}
+@media (prefers-color-scheme: dark){.tag{background:#3d256b;color:#e9e2ff}}
+/* HERO */
+.hero{background:radial-gradient(900px 500px at 85% -10%, #7c3aed 0%, transparent 55%),radial-gradient(700px 420px at -10% 110%, #5b21b6 0%, transparent 50%),linear-gradient(160deg,var(--purple-950),var(--purple-900) 55%,var(--purple-800));color:#fff;overflow:hidden}
+.hero-inner{padding:44px 0 56px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.hero-badge{background:rgba(255,200,26,.16);border:1px solid rgba(255,200,26,.5);color:var(--yellow)}
+.hero h1{font-size:clamp(2.4rem,6.5vw,4.2rem);text-transform:uppercase}
+.hero h1 .hl{color:var(--yellow);display:block}
+.hero .sub{margin-top:16px;font-size:clamp(1.05rem,2.4vw,1.3rem);font-weight:600;color:#e9e2ff;max-width:34ch}
+.hero .promise{margin-top:14px;font-size:1rem;color:#d9ccff;max-width:52ch}
+.hero .promise strong{color:#fff}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero-meta .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero-price{display:flex;align-items:center;gap:14px;margin-top:24px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px 18px;width:fit-content;max-width:100%}
+.hero-price .old{font-size:1.3rem;font-weight:700;color:#cbbcff;text-decoration:line-through}
+.hero-price .new{font-size:2.4rem;font-weight:900;color:var(--yellow);line-height:1}
+.hero-price .note{font-size:.82rem;font-weight:600;color:#e9e2ff;line-height:1.35}
+.hero-img{border-radius:24px;overflow:hidden;box-shadow:var(--shadow-lg);border:4px solid rgba(255,255,255,.18);transform:rotate(1.2deg);aspect-ratio:4/5;max-width:480px;width:100%;margin:0 auto;background:#150830}
+.hero-img img{width:100%;height:100%;object-fit:contain}
+.countdown{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.countdown .cell{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 6px;min-width:70px;text-align:center}
+.countdown .num{font-size:1.5rem;font-weight:900;line-height:1;color:#fff}
+.countdown .lbl{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#cbbcff;margin-top:4px}
+.countdown-title{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--yellow);margin-top:26px}
+/* STATS STRIP */
+.stats{background:var(--yellow);color:#2b1600}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stat{padding:26px 18px;text-align:center;border-left:1px solid rgba(43,22,0,.14)}
+.stat:first-child{border-left:0}
+.stat .big{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:900;line-height:1}
+.stat .small{margin-top:6px;font-size:.82rem;font-weight:700;line-height:1.35}
+/* NAV */
+.nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav a{flex:0 0 auto;text-decoration:none;font-weight:700;font-size:.88rem;padding:10px 14px;border-radius:999px;color:var(--muted);min-height:40px;display:inline-flex;align-items:center}
+.nav a:hover{background:var(--surface-2);color:var(--text)}
+.nav a.cta{background:var(--purple-700);color:#fff;margin-left:auto}
+/* VS */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.vs-card{border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+.vs-card.from{background:var(--surface);border:1px solid var(--line)}
+.vs-card.to{background:var(--purple-800);color:#fff}
+.vs-card h3{font-size:1.3rem;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.vs-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.vs-list li{display:flex;gap:12px;align-items:flex-start;font-weight:600;font-size:.98rem}
+.vs-list .ic{flex:0 0 26px;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;margin-top:1px}
+.from .ic{background:#fee2e2;color:#b91c1c}
+.to .ic{background:var(--yellow);color:#2b1600}
+.rule{margin-top:22px;background:var(--yellow-soft);border:1px dashed var(--yellow-dark);color:#5c4300;border-radius:var(--radius-sm);padding:18px 20px;font-weight:600}
+@media (prefers-color-scheme: dark){.rule{background:#3a2c05;color:#ffe58a;border-color:#8a6d00}}
+.rule strong{font-weight:900}
+/* AGENDA */
+.agenda{display:grid;gap:0;position:relative}
+.agenda:before{content:"";position:absolute;left:13px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.ag-row{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:13px 0;align-items:start;position:relative}
+.ag-dot{width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--purple-600);margin:4px auto 0;z-index:1}
+.ag-row.break .ag-dot{border-color:var(--beige-300);background:var(--beige-200)}
+.ag-body{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px 18px;box-shadow:0 4px 14px rgba(36,8,77,.05)}
+.ag-body .t{font-weight:800}
+.ag-body .d{color:var(--muted);font-size:.9rem;font-weight:500;margin-top:2px}
+.ag-row.star .ag-body{border-color:var(--yellow-dark);background:linear-gradient(0deg,var(--yellow-soft),var(--yellow-soft)),var(--surface)}
+@media (prefers-color-scheme: dark){.ag-row.star .ag-body{background:#3a2c05}}
+.star-badge{background:var(--yellow);color:#2b1600;font-size:.68rem;font-weight:900;padding:3px 8px;border-radius:999px;vertical-align:middle;margin-left:8px;letter-spacing:.04em}
+/* MODULES */
+.mod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.mod{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.mod .num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--purple-700);color:#fff;font-weight:900;font-size:1.15rem;margin-bottom:14px}
+.mod .time{float:right;font-weight:800;color:var(--purple-700);font-size:.85rem;background:var(--purple-50);padding:6px 10px;border-radius:999px}
+@media (prefers-color-scheme: dark){.mod .time{background:#3d256b;color:#e9e2ff}}
+.mod p{color:var(--muted);font-weight:500;font-size:.95rem;margin-top:8px}
+.mod .deliv{margin-top:14px;background:var(--surface-2);border-radius:10px;padding:10px 14px;font-weight:700;font-size:.88rem}
+.mod .deliv span{color:var(--purple-700)}
+@media (prefers-color-scheme: dark){.mod .deliv span{color:#c4b0ff}}
+/* TABS */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab-btn{min-height:46px;padding:12px 20px;border-radius:999px;border:2px solid var(--line);background:var(--surface);font-family:inherit;font-weight:800;font-size:.95rem;cursor:pointer;color:var(--text)}
+.tab-btn[aria-selected="true"]{background:var(--purple-700);border-color:var(--purple-700);color:#fff}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.type-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+.type-card h3{font-size:1.4rem}
+.type-card .hook-line{color:var(--purple-700);font-weight:800;font-style:italic;margin-top:4px}
+@media (prefers-color-scheme: dark){.type-card .hook-line{color:#c4b0ff}}
+.formula{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.formula .step{background:var(--surface-2);border-radius:10px;padding:9px 13px;font-weight:700;font-size:.86rem}
+.formula .step b{color:var(--purple-700)}
+@media (prefers-color-scheme: dark){.formula .step b{color:#c4b0ff}}
+.example{background:var(--beige-100);border-radius:var(--radius-sm);padding:16px 18px;font-weight:500;font-size:.95rem;color:var(--ink)}
+@media (prefers-color-scheme: dark){.example{background:#2d1757;color:#f1eaff}}
+.prompt-box{margin-top:16px;background:var(--purple-950);color:#efe9ff;border-radius:var(--radius-sm);padding:18px}
+.prompt-box .plabel{font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--yellow);margin-bottom:8px}
+.prompt-box p{font-size:.94rem;font-weight:500;font-style:italic}
+.copy-btn{margin-top:14px;min-height:42px;padding:10px 18px;border-radius:999px;border:0;background:var(--yellow);color:#2b1600;font-family:inherit;font-weight:800;font-size:.88rem;cursor:pointer}
+.copy-btn.copied{background:#22c55e;color:#fff}
+/* BANKS */
+.bank-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.bank{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.bank .big{font-size:2.2rem;font-weight:900;color:var(--purple-700);line-height:1}
+@media (prefers-color-scheme: dark){.bank .big{color:#c4b0ff}}
+.bank h3{margin-top:8px}
+.bank p{color:var(--muted);font-weight:500;font-size:.92rem;margin-top:6px}
+.bank ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.bank ul li{font-size:.9rem;font-weight:600;padding-left:18px;position:relative}
+.bank ul li:before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--yellow)}
+.hook-explorer{margin-top:26px;background:var(--purple-900);border-radius:var(--radius);padding:26px;color:#fff}
+.hook-explorer h3{color:#fff}
+.hook-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 18px}
+.hook-chip{min-height:42px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-family:inherit;font-weight:700;font-size:.86rem;cursor:pointer}
+.hook-chip[aria-pressed="true"]{background:var(--yellow);color:#2b1600;border-color:var(--yellow)}
+.hook-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hook-list li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 16px;font-weight:600;font-size:.95rem}
+.hook-list li span{color:var(--yellow);font-weight:900;margin-right:8px}
+/* KIT */
+.kit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.kit-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px;box-shadow:0 4px 14px rgba(36,8,77,.05)}
+.kit-item .n{font-weight:900;color:var(--yellow-dark);font-size:.85rem}
+.kit-item h3{font-size:1rem;margin-top:4px}
+.kit-item p{color:var(--muted);font-size:.88rem;font-weight:500;margin-top:5px}
+/* Tarjeta de regalo: imagen normal, sola sobre el fondo beige de la página, sin efectos. */
+.gift-stage{position:relative;margin-top:6px;margin-bottom:38px;padding:38px 0 42px}
+.gift-card-wrap{position:relative}
+.gift-card-wrap img{width:100%;height:auto;display:block}
+.coupons{margin-top:20px;background:var(--surface);border:2px dashed var(--yellow-dark);border-radius:var(--radius);padding:22px 24px}
+.coupons h3{margin-bottom:10px}
+.coupons ul{margin:0;padding-left:20px;font-weight:600;display:grid;gap:6px}
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.step-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px;text-align:left;box-shadow:0 4px 14px rgba(36,8,77,.05)}
+.step-card .n{width:36px;height:36px;border-radius:50%;background:var(--yellow);color:#2b1600;font-weight:900;display:grid;place-items:center;margin-bottom:10px}
+.step-card p{font-size:.88rem;font-weight:600;color:var(--muted)}
+.step-card p strong{color:var(--text)}
+.story-types{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
+.story-type{background:var(--surface-2);border-radius:var(--radius-sm);padding:18px}
+.story-type h3{font-size:1rem}
+.story-type p{font-size:.9rem;font-weight:500;color:var(--muted);margin-top:5px}
+.story-type p em{color:var(--text)}
+/* LETTER */
+.letter{background:linear-gradient(150deg,var(--purple-800),var(--purple-950));color:#fff;border-radius:28px;padding:36px;position:relative;overflow:hidden}
+.letter:before{content:"✦";position:absolute;right:22px;top:6px;font-size:7rem;color:rgba(255,200,26,.16);line-height:1}
+.letter h2{color:#fff}
+.letter .lead{color:#ddd0ff;margin-top:12px;max-width:62ch;font-weight:500}
+.letter-parts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.letter-part{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius-sm);padding:20px}
+.letter-part .n{color:var(--yellow);font-weight:900;font-size:1.4rem}
+.letter-part h3{color:#fff;margin-top:4px}
+.letter-part p{color:#ddd0ff;font-size:.9rem;font-weight:500;margin-top:6px}
+.letter-part p em{color:#fff}
+/* PRICE */
+.price-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;align-items:start}
+.price-card{background:var(--purple-900);color:#fff;border-radius:28px;padding:32px;text-align:center;box-shadow:var(--shadow-lg)}
+.price-card .old{font-size:1.5rem;font-weight:700;color:#cbbcff;text-decoration:line-through}
+.price-card .new{font-size:4.2rem;font-weight:900;color:var(--yellow);line-height:1;margin:4px 0}
+.price-card .off{display:inline-block;background:#22c55e;color:#fff;font-weight:800;font-size:.85rem;padding:6px 14px;border-radius:999px}
+.price-card .incl{margin-top:20px;text-align:left;display:grid;gap:9px;font-weight:600;font-size:.95rem}
+.price-card .incl li{list-style:none;display:flex;gap:10px}
+.price-card ul{margin:0;padding:0}
+.price-card .btn{width:100%;margin-top:22px}
+.price-note{margin-top:14px;font-size:.85rem;color:#d9ccff;font-weight:500}
+.info-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);margin-bottom:18px}
+.info-card h3{margin-bottom:12px}
+.check-list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.check-list li{display:flex;gap:11px;font-weight:600;font-size:.95rem;align-items:flex-start}
+.check-list .ic{flex:0 0 24px;width:24px;height:24px;border-radius:7px;background:var(--purple-100);color:var(--purple-800);display:grid;place-items:center;margin-top:1px;font-size:.8rem;font-weight:900}
+@media (prefers-color-scheme: dark){.check-list .ic{background:#3d256b;color:#e9e2ff}}
+.follow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.follow .f{background:var(--surface-2);border-radius:12px;padding:14px}
+.follow .f b{display:block;color:var(--purple-700)}
+@media (prefers-color-scheme: dark){.follow .f b{color:#c4b0ff}}
+.follow .f span{font-size:.88rem;font-weight:500;color:var(--muted)}
+/* CARTA PERSONAL */
+.letter-personal{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:36px;box-shadow:var(--shadow)}
+.letter-personal .body p{color:var(--muted);font-weight:500;margin-top:14px;font-size:1.02rem}
+.letter-personal .body p strong{color:var(--text)}
+.letter-personal .sign{margin-top:22px;font-weight:800;font-size:1.05rem}
+.letter-personal .sign span{display:block;color:var(--purple-700);font-weight:700;font-size:.92rem;margin-top:2px}
+@media (prefers-color-scheme: dark){.letter-personal .sign span{color:#c4b0ff}}
+/* RECUADRO BLANCO PARA RELLENAR */
+.fill-box{background:#ffffff;color:#211338;border:2.5px dashed var(--yellow-dark);border-radius:var(--radius-sm);padding:20px 22px;margin-top:20px;text-align:left}
+.fill-box .fb-tag{display:inline-block;background:var(--yellow);color:#2b1600;font-weight:900;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;margin-bottom:10px}
+.fill-box h3{color:#211338;font-size:1.05rem}
+.fill-box p{color:#4a3f63;font-weight:600;font-size:.93rem;margin-top:6px}
+.fill-box ul{margin:8px 0 0;padding-left:20px;font-weight:600;font-size:.93rem;color:#4a3f63;display:grid;gap:4px}
+/* DOLOR */
+.pain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.pain{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:20px 22px;font-weight:500;color:var(--muted);box-shadow:0 4px 14px rgba(36,8,77,.05)}
+.pain b{color:var(--purple-700);display:block;font-size:1.03rem;margin-bottom:4px}
+@media (prefers-color-scheme: dark){.pain b{color:#c4b0ff}}
+.pain-close{margin-top:24px;text-align:center;font-size:clamp(1.05rem,2.6vw,1.3rem);font-weight:800}
+.pain-close span{color:var(--purple-700)}
+@media (prefers-color-scheme: dark){.pain-close span{color:#c4b0ff}}
+.talent-hl{color:#4B1178;font-weight:900}
+@media (prefers-color-scheme: dark){.talent-hl{color:#c4b0ff}}
+/* HAZ LA CUENTA */
+.math{margin-top:20px;background:var(--yellow);color:#2b1600;border-radius:var(--radius);padding:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:center}
+.math .m b{font-size:clamp(1.5rem,3.5vw,2rem);font-weight:900;display:block;line-height:1.1}
+.math .m span{font-size:.88rem;font-weight:700;line-height:1.4;display:block;margin-top:4px}
+/* TESTIMONIOS */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.testi-grid .fill-box{margin-top:0;height:100%}
+/* Burbujas de chat estilo WhatsApp */
+.testi-grid{background:#ECE5DD;border-radius:var(--radius);padding:22px 20px;align-items:start}
+.wa-bubble{background:#ffffff;border-radius:10px;border-top-left-radius:2px;padding:10px 12px 8px;box-shadow:0 1px 2px rgba(11,20,26,.16);position:relative;color:#111b21}
+.wa-bubble:before{content:"";position:absolute;top:0;left:-8px;width:0;height:0;border-style:solid;border-width:0 8px 8px 0;border-color:transparent #ffffff transparent transparent}
+.wa-name{font-weight:700;font-size:.92rem;margin-bottom:3px}
+.wa-name.c1{color:#c2185b}
+.wa-name.c2{color:#00897b}
+.wa-name.c3{color:#6d28d9}
+.wa-text{font-size:.95rem;line-height:1.45;font-weight:500}
+.wa-meta{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin-top:4px;font-size:.72rem;color:#667781}
+.wa-meta svg{flex:0 0 auto;display:block}
+@media (prefers-color-scheme: dark){
+  .testi-grid{background:#0b141a}
+  .wa-bubble{background:#202c33;color:#e9edef}
+  .wa-bubble:before{border-color:transparent #202c33 transparent transparent}
+  .wa-meta{color:#8696a0}
+}
+/* FAQ */
+.faq-list{display:grid;gap:12px;max-width:840px}
+.faq{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:20px 22px;box-shadow:0 4px 14px rgba(36,8,77,.05)}
+.faq h3{font-size:1.02rem}
+.faq p{color:var(--muted);font-weight:500;margin-top:7px;font-size:.95rem}
+@media (max-width:900px){
+  .pain-grid{grid-template-columns:1fr}
+  .testi-grid{grid-template-columns:1fr}
+  .math{grid-template-columns:1fr}
+  .letter-personal{padding:26px 20px}
+}
+/* ABOUT / FINAL */
+.about{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:var(--shadow)}
+.about .avatar{width:92px;height:92px;border-radius:22px;background:linear-gradient(140deg,var(--purple-600),var(--purple-900));color:#fff;display:grid;place-items:center;font-size:2.4rem;font-weight:900}
+.about p{color:var(--muted);font-weight:500;margin-top:8px}
+.final{background:linear-gradient(160deg,var(--purple-950),var(--purple-800));border-radius:28px;color:#fff;padding:44px 30px;text-align:center}
+.final h2{color:#fff}
+.final p{color:#ddd0ff;font-weight:500;margin:14px auto 0;max-width:56ch}
+.final .btn{margin-top:26px}
+footer{padding:34px 0 10px;text-align:center;color:var(--muted);font-size:.88rem;font-weight:500}
+footer a{font-weight:800;color:var(--purple-700);text-decoration:none}
+@media (prefers-color-scheme: dark){footer a{color:#c4b0ff}}
+.float-wa{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:50;width:60px;height:60px;border-radius:50%;background:#22c55e;display:grid;place-items:center;box-shadow:0 12px 28px rgba(34,197,94,.45);text-decoration:none}
+@media (max-width:900px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-img{transform:none;max-width:560px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .stat{border-top:1px solid rgba(43,22,0,.14)}
+  .vs,.mod-grid,.price-grid,.story-types{grid-template-columns:1fr}
+  .bank-grid,.kit-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .letter-parts,.follow{grid-template-columns:1fr}
+  .about{grid-template-columns:1fr;text-align:left}
+  .agenda:before{left:13px}
+}
+@media (max-width:560px){
+  .section{padding:48px 0}
+  .bank-grid,.kit-grid,.steps{grid-template-columns:1fr}
+  .ag-row{grid-template-columns:22px 1fr;gap:10px}
+  .agenda:before{left:10px}
+  .letter{padding:26px 20px}
+  .price-card{padding:26px 20px}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+/* ===== VIDA VISUAL v5: íconos, color por rubro, placeholders ===== */
+.svg-ic{width:20px;height:20px;flex:0 0 auto}
+.chip .svg-ic{width:16px;height:16px}
+.section{position:relative}
+#te-suena{background:linear-gradient(180deg,var(--beige-100),var(--bg))}
+#agenda{background:var(--surface)}
+#modulos{background:linear-gradient(180deg,var(--purple-50),var(--bg))}
+#bancos{background:#F3E8F7}
+#kit{background:linear-gradient(180deg,var(--beige-100),var(--bg))}
+#precio{background:linear-gradient(180deg,var(--purple-50),var(--bg))}
+#faq{background:var(--surface)}
+@media (prefers-color-scheme: dark){
+  #te-suena,#modulos,#kit,#precio{background:var(--bg)}
+  #agenda,#faq{background:#1d0c3d}
+  #bancos{background:#2e1a52}
+}
+.hero{position:relative}
+.hero-shapes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-shapes i{position:absolute;border-radius:50%;display:block}
+.hero-shapes i:nth-child(1){width:340px;height:340px;right:-90px;top:-110px;background:radial-gradient(circle,rgba(255,200,26,.35),transparent 65%)}
+.hero-shapes i:nth-child(2){width:260px;height:260px;left:-80px;bottom:-90px;background:radial-gradient(circle,rgba(236,72,153,.28),transparent 65%)}
+.hero-shapes i:nth-child(3){width:14px;height:14px;right:16%;top:20%;background:var(--yellow)}
+.hero-shapes i:nth-child(4){width:9px;height:9px;right:26%;top:64%;background:#f9a8d4}
+.hero-shapes i:nth-child(5){width:11px;height:11px;left:44%;top:12%;background:#fff;opacity:.55}
+.rubro-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.rubro{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);color:#fff;font-weight:700;font-size:.83rem;padding:8px 13px;border-radius:999px}
+.rubro .dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+.rubro .svg-ic{width:15px;height:15px}
+.stat .svg-ic{width:28px;height:28px;margin:0 auto 8px;display:block;color:#5b21b6}
+.pain{border-top:5px solid var(--purple-600)}
+.pain-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.pain-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;color:#fff}
+.pain-ic .svg-ic{width:24px;height:24px}
+.pain-head b{margin:0!important;font-size:1.02rem;line-height:1.25}
+.p-cake{border-top-color:#ec4899}.p-cake .pain-ic{background:#ec4899}
+.p-nails{border-top-color:#a855f7}.p-nails .pain-ic{background:#a855f7}
+.p-palette{border-top-color:#f59e0b}.p-palette .pain-ic{background:#f59e0b}
+.p-cal{border-top-color:#14b8a6}.p-cal .pain-ic{background:#14b8a6}
+.p-price{border-top-color:#eab308}.p-price .pain-ic{background:#ca8a04}
+.p-scissors{border-top-color:#6366f1}.p-scissors .pain-ic{background:#6366f1}
+.mod{position:relative;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
+.mod:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--purple-600),#ec4899,var(--yellow))}
+.mod:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.mod-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.mod-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;background:var(--purple-700);flex:0 0 auto}
+.mod-ic .svg-ic{width:27px;height:27px}
+.mod-ic.c-pink{background:#ec4899}.mod-ic.c-amber{background:#d97706}.mod-ic.c-teal{background:#0d9488}.mod-ic.c-rose{background:#e11d63}.mod-ic.c-violet{background:#7c3aed}.mod-ic.c-indigo{background:#4f46e5}
+.mod .num{margin-bottom:10px;background:var(--purple-100);color:var(--purple-800)}
+@media (prefers-color-scheme: dark){.mod .num{background:#3d256b;color:#e9e2ff}}
+.kit-item{transition:transform .18s ease,box-shadow .18s ease}
+.kit-item:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.kit-ic{width:44px;height:44px;border-radius:13px;background:var(--purple-50);color:var(--purple-700);display:grid;place-items:center;margin-bottom:10px}
+@media (prefers-color-scheme: dark){.kit-ic{background:#3d256b;color:#e9e2ff}}
+.kit-ic .svg-ic{width:23px;height:23px}
+.bank{border-top:6px solid var(--yellow)}
+.bank:nth-child(2){border-top-color:#ec4899}.bank:nth-child(3){border-top-color:#14b8a6}
+.story-type{border-left:5px solid var(--purple-600)}
+.story-type h3{display:flex;align-items:center;gap:9px}
+.story-type h3 .svg-ic{color:var(--purple-700)}
+@media (prefers-color-scheme: dark){.story-type h3 .svg-ic{color:#c4b0ff}}
+.step-card{border-top:5px solid var(--yellow)}
+.faq h3{display:flex;gap:10px;align-items:flex-start}
+.faq h3 .svg-ic{color:var(--purple-700);margin-top:1px}
+@media (prefers-color-scheme: dark){.faq h3 .svg-ic{color:#c4b0ff}}
+/* Placeholder de imagen: espacio en blanco listo para rellenar */
+.img-ph{background:#fff;color:#211338;border:2.5px dashed #b9a8d9;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:26px 20px;width:100%}
+.img-ph .ph-ic{width:54px;height:54px;border-radius:50%;background:var(--purple-100);color:var(--purple-700);display:grid;place-items:center}
+.img-ph .ph-ic .svg-ic{width:27px;height:27px}
+.img-ph .ph-tag{background:var(--yellow);color:#2b1600;font-weight:900;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+.img-ph strong{font-size:1rem;line-height:1.3}
+.img-ph span{font-size:.86rem;font-weight:600;color:#4a3f63;line-height:1.45}
+.img-ph .ph-size{font-size:.8rem;font-weight:800;color:var(--purple-700);background:var(--purple-50);padding:6px 12px;border-radius:999px}
+.ph-169{aspect-ratio:16/9}.ph-45{aspect-ratio:4/5}.ph-11{aspect-ratio:1/1}.ph-916{aspect-ratio:9/16}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.gallery-item{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.gallery-grid>*,.letter-photo>*{min-width:0}
+.img-ph{max-width:100%;overflow:hidden}
+.img-ph strong,.img-ph span{overflow-wrap:anywhere}
+.letter-photo{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:20px;align-items:stretch}
+.testi-photo{margin-bottom:14px}
+.about .img-ph{padding:18px 12px}
+@media (max-width:900px){.gallery-grid{grid-template-columns:minmax(0,1fr)}.letter-photo{grid-template-columns:minmax(0,1fr)}}
+.btn .svg-ic{width:19px;height:19px}
+
+/* ===== CARTA COMO REGALO EXTRA: flyer inclinado ===== */
+.letter-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:34px;align-items:center}
+.gift-tag{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:#2b1600;font-weight:900;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border-radius:999px;margin-bottom:16px}
+.gift-tag .svg-ic{width:16px;height:16px}
+.flyer-stage{position:relative;display:flex;justify-content:center;padding:28px 10px 36px}
+.flyer-stage:before{content:"";position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:60%;height:22px;border-radius:50%;background:rgba(0,0,0,.38);filter:blur(11px)}
+.flyer{position:relative;width:min(290px,84%);aspect-ratio:1/1.414;background:linear-gradient(160deg,#fffdf4,#f7ecd9);border-radius:8px;transform:rotate(-6deg);box-shadow:0 24px 44px rgba(0,0,0,.35);padding:14px;color:#211338}
+.flyer-inner{height:100%;border:2px dashed #b9a8d9;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:9px;padding:20px 16px}
+.flyer-inner strong{font-size:1.02rem;line-height:1.3}
+.flyer-inner .desc{font-size:.85rem;font-weight:600;color:#4a3f63;line-height:1.45}
+.flyer-ic{width:52px;height:52px;border-radius:50%;background:var(--purple-100);color:var(--purple-700);display:grid;place-items:center}
+.flyer-ic .svg-ic{width:26px;height:26px}
+.gift-sticker{position:absolute;top:-16px;right:-12px;z-index:2;transform:rotate(7deg);display:inline-flex;align-items:center;gap:7px;background:var(--yellow);color:#2b1600;font-weight:900;font-size:.76rem;letter-spacing:.04em;text-transform:uppercase;padding:9px 14px;border-radius:999px;box-shadow:0 10px 22px rgba(0,0,0,.3)}
+.gift-sticker .svg-ic{width:16px;height:16px}
+@media (max-width:900px){.letter-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== ICONOS FLAT PERSONALIZADOS estilo Flaticon ===== */
+.fic-wrap{display:inline-grid;place-items:center;flex:0 0 auto;line-height:0;vertical-align:middle}
+.fic{width:100%;height:100%;display:block}
+.chip .fic-wrap{width:21px;height:21px}
+.rubro .fic-wrap{width:21px;height:21px}
+.btn .fic-wrap{width:23px;height:23px}
+.pain-ic{background:#F5F0FF!important;border:1px solid #EDE9FE;width:54px;height:54px;border-radius:16px}
+.p-cake .pain-ic{background:#FFF7ED!important}.p-nails .pain-ic{background:#F5F0FF!important}.p-palette .pain-ic{background:#FDF2F8!important}.p-cal .pain-ic{background:#F0FDF9!important}.p-price .pain-ic{background:#FEFCE8!important}.p-scissors .pain-ic{background:#EEF2FF!important}
+.pain-ic .fic-wrap{width:36px;height:36px}
+.mod-ic{background:#F5F0FF!important;border:1px solid #EDE9FE;width:56px;height:56px;border-radius:16px}
+.mod-ic.c-pink{background:#FDF2F8!important}.mod-ic.c-amber{background:#FFFBEB!important}.mod-ic.c-teal{background:#F0FDF9!important}.mod-ic.c-rose{background:#FFF1F2!important}.mod-ic.c-violet{background:#F5F0FF!important}.mod-ic.c-indigo{background:#EEF2FF!important}
+.mod-ic .fic-wrap{width:38px;height:38px}
+.kit-ic{background:#F5F0FF!important;border:1px solid #EDE9FE;width:52px;height:52px;border-radius:15px}
+.kit-ic .fic-wrap{width:36px;height:36px}
+.ph-ic .fic-wrap{width:36px;height:36px}
+.flyer-ic .fic-wrap{width:36px;height:36px}
+.gift-tag .fic-wrap{width:19px;height:19px}
+.gift-sticker .fic-wrap{width:19px;height:19px}
+.story-type h3 .fic-wrap{width:26px;height:26px}
+.faq h3 .fic-wrap{width:27px;height:27px;flex:0 0 auto}
+h3 .fic-wrap{width:26px;height:26px}
+.hook-explorer h3 .fic-wrap,.coupons h3 .fic-wrap{width:26px;height:26px}
+.prompt-box .plabel{display:flex;align-items:center;gap:7px}
+.prompt-box .plabel .fic-wrap{width:17px;height:17px}
+.fic-wrap.lock-inline{width:19px;height:19px;vertical-align:-4px;margin-right:2px}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-shapes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="wrap hero-inner">
+    <div>
+      <span class="chip hero-badge">★ Capacitación online en vivo · Diciembre 2026</span>
+      <h1 style="margin-top:18px">TU MARCA,<span class="hl">EN MODO PRO</span></h1>
+      <p class="sub">Inteligencia artificial para que tu emprendimiento se vea tan profesional como el trabajo que ya haces</p>
+      <p class="promise">Pensado para ti, <strong>emprendedora</strong> que ya vendes productos o servicios y sientes que tu marca no le hace justicia a tu negocio. En <strong>8 horas</strong> dejas de improvisar las fotos y el contenido y sales con tu marca resuelta. No cancelas por 8 horas de información: <strong>cancelas por salir con el trabajo hecho.</strong></p>
+      <div class="hero-meta">
+        <span class="chip"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="9" width="36" height="33" rx="6" fill="#fff" stroke="#6D28D9" stroke-width="2.5"/><path d="M6 15a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v4H6z" fill="#6D28D9"/><circle cx="15" cy="28" r="3" fill="#E10FC5"/><circle cx="24" cy="28" r="3" fill="#F7C928"/><circle cx="33" cy="28" r="3" fill="#14B8A6"/><circle cx="15" cy="36" r="3" fill="#F7C928"/><circle cx="24" cy="36" r="3" fill="#6D28D9"/></svg></span> Lunes 21 de diciembre 2026</span>
+        <span class="chip"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="22" cy="24" r="17" fill="#F7C928" stroke="#4B1178" stroke-width="2.5"/><circle cx="22" cy="24" r="12" fill="#FFF8E1"/><path d="M22 16v8l6 4" stroke="#4B1178" stroke-width="3" stroke-linecap="round"/><rect x="32" y="33" width="13" height="9" rx="2" fill="#fff" stroke="#CBD5E1"/><rect x="32" y="33" width="13" height="3" fill="#F7C928"/><rect x="32" y="36" width="13" height="3" fill="#2563EB"/><rect x="32" y="39" width="13" height="3" fill="#DC2626"/></svg></span> Iniciamos a las 9:00 am 🇻🇪</span>
+        <span class="chip"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="10" width="34" height="24" rx="4" fill="#4B1178"/><rect x="10" y="13" width="28" height="18" rx="2" fill="#F7ECD9"/><circle cx="19" cy="20" r="3.2" fill="#E10FC5"/><circle cx="29" cy="20" r="3.2" fill="#6D28D9"/><path d="M13 30c1-3.2 3.5-4.5 6-4.5S24.5 27 25 30M23 30c1-3.2 3.5-4.5 6-4.5S34.5 27 35 30" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"/><rect x="4" y="34" width="40" height="4" rx="2" fill="#6D28D9"/></svg></span> Grupal · Desde donde estés</span>
+        <span class="chip"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 42V25" stroke="#0F766E" stroke-width="3.5" stroke-linecap="round"/><path d="M24 25C24 15 16 10 7 11c1 9 8 14 17 14Z" fill="#14B8A6"/><path d="M24 21c0-9 7-14 16-13-1 8-7 13-16 13Z" fill="#F7C928"/><path d="M14 42h20" stroke="#4B1178" stroke-width="3" stroke-linecap="round"/></svg></span> Nivel principiante</span>
+        </div>
+      <div class="rubro-row" aria-label="Rubros del curso"><span class="rubro"><span class="dot" style="background:#facc15"></span><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 17L12 7h24l3 10" fill="#E10FC5"/><path d="M8 17h32v3a5 5 0 0 1-10 0 5 5 0 0 1-10 0 5 5 0 0 1-10 0 5 5 0 0 1-2-3z" fill="#F7C928"/><rect x="11" y="22" width="26" height="19" rx="2" fill="#FFF8E1" stroke="#4B1178" stroke-width="2"/><rect x="20" y="29" width="8" height="12" fill="#6D28D9"/><circle cx="24" cy="35" r="1.4" fill="#F7C928"/></svg></span> Emprendimientos</span>
+      </div>
+      <p class="countdown-title">El curso empieza en</p>
+      <div class="countdown" id="countdown" aria-label="Cuenta regresiva al 21 de diciembre de 2026">
+        <div class="cell"><div class="num" id="cd-d">—</div><div class="lbl">Días</div></div>
+        <div class="cell"><div class="num" id="cd-h">—</div><div class="lbl">Horas</div></div>
+        <div class="cell"><div class="num" id="cd-m">—</div><div class="lbl">Min</div></div>
+        <div class="cell"><div class="num" id="cd-s">—</div><div class="lbl">Seg</div></div>
+      </div>
+      <div class="hero-ctas">
+        <a class="btn btn-wa" href="https://wa.me/584228822885?text=Hola%2C%20quiero%20reservar%20mi%20cupo%20en%20TU%20MARCA%2C%20EN%20MODO%20PRO.%20Palabra%3A%20MARCA" target="_blank" rel="noopener"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 7h32a5 5 0 0 1 5 5v18a5 5 0 0 1-5 5H24l-10 7v-7H8a5 5 0 0 1-5-5V12a5 5 0 0 1 5-5Z" fill="#22C55E"/><circle cx="16" cy="21" r="2.4" fill="#fff"/><circle cx="24" cy="21" r="2.4" fill="#fff"/><circle cx="32" cy="21" r="2.4" fill="#fff"/></svg></span> Reservar mi cupo — Escribir MARCA</a>
+        <a class="btn btn-ghost" href="#agenda">Ver la agenda del día ↓</a>
+      </div>
+    </div>
+    <div>
+      <div class="hero-img"><img src="assets/hero-poster.webp" alt="Póster de TU MARCA, EN MODO PRO: el nombre del curso en letras grandes moradas y amarillas con una corona dorada, rodeado de los íconos de las herramientas de inteligencia artificial y video"></div>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav"><div class="wrap nav-inner">
+  <a href="#concepto">El concepto</a><a href="#agenda">Agenda</a><a href="#modulos">Módulos</a><a href="#kit">Kit digital</a><a href="#historias">Historias</a><a href="#carta">Carta 2027</a><a href="#precio">Precio</a><a href="#testimonios">Testimonios</a><a href="#faq">Preguntas</a>
+  <a class="cta" href="https://wa.me/584228822885?text=Hola%2C%20quiero%20reservar%20mi%20cupo%20en%20TU%20MARCA%2C%20EN%20MODO%20PRO.%20Palabra%3A%20MARCA" target="_blank" rel="noopener">Reservar mi cupo</a>
+</div></nav>
+
+<!-- CARTA PERSONAL -->
+<section class="section" id="carta-personal" style="padding-bottom:8px">
+  <div class="wrap">
+    <div class="letter-personal">
+      <span class="tag">Antes de que decidas entrar, lee esto</span>
+      <h2>Una carta de Franyeli para ti</h2>
+      <div class="body">
+        <p>Hay algo que duele y casi nadie lo dice en voz alta: <strong>tu negocio es bueno, pero tu marca no lo muestra.</strong> Trabajas, te esfuerzas, entregas calidad… y aun así, cuando alguien entra a tu perfil, ve una imagen que no está a la altura de lo que cobras ni de lo que vales. Y eso te está costando clientes todos los días.</p>
+        <p>Ahora imagina lo contrario. Imagina abrir tu perfil y <strong>sentir orgullo</strong> de lo que ves: que cada foto, cada color y cada publicación diga, sin que tengas que explicarlo, «esto es un negocio serio». Imagina cobrar tu precio <strong>sin bajar la mirada</strong>, sin pena, sin sentir que estás pidiendo un favor.</p>
+        <p>Eso es exactamente lo que vamos a construir en <strong>TU MARCA, EN MODO PRO</strong>. No es una clase para tomar apuntes: es un día de acción real, en vivo, donde sales con tu asistente de IA configurado, tu logo, tu Brand Kit, tu post, tus carruseles, tus reels y tu plan de contenido listos. Y cuando se apague la cámara, no te dejo sola: tienes acompañamiento real para lograrlo.</p>
+        <p>Te lo digo yo, que llevo más de 10 años diseñando marcas y he acompañado a más de 200 emprendedoras a dar este mismo paso: <strong>el problema nunca ha sido tu talento.</strong> El problema es que nadie te enseñó a mostrarlo.</p>
+        <p>Deja de esconder un gran negocio detrás de una imagen improvisada. <strong>Tu marca merece verse tan grande como el esfuerzo que le pones todos los días.</strong></p>
+      </div>
+      <div class="letter-photo"><img src="assets/franyeli-clase.png" alt="Franyeli dando una clase frente a la pantalla de Crea, Lanza y Vende" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;display:block"></div>
+      <p class="sign">Te espero adentro,<span>Franyeli Gutiérrez — @Soyfrancreativa</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- DOLOR -->
+<section class="section" id="te-suena" style="padding-top:40px">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">El problema · ¿Te suena familiar?</span>
+      <h2>No es tu trabajo. Es cómo se ve.</h2>
+      <p class="lead">Si te pasa alguna de estas, <strong class="talent-hl">no es falta de talento</strong> ni de esfuerzo: es que nadie te enseñó a mostrar lo que haces. Y eso tiene arreglo.</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain p-cake"><div class="pain-head"><span class="pain-ic"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="8" width="38" height="32" rx="5" fill="#fff" stroke="#6D28D9" stroke-width="2.5"/><rect x="9" y="12" width="30" height="19" rx="3" fill="#FEF3C7"/><circle cx="16" cy="18" r="3" fill="#F7C928"/><path d="M9 29l8-7 6 5 5-4 11 6v2H9z" fill="#94A3B8"/><path d="M9 29l8-7 6 5" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="3 3"/><path d="M33 4l1.2 3L37 8l-2.8 1L33 12l-1.2-3L29 8l2.8-1z" fill="#E10FC5"/><path d="M12 36h8M28 36h8" stroke="#E10FC5" stroke-width="3" stroke-linecap="round"/></svg></span></span><b>Tu trabajo es bueno, la foto no</b></div>Lo que ofreces es de calidad, pero en la foto se ve como cualquiera — y tu cliente no entiende por qué vale lo que vale.</div>
+      <div class="pain p-nails"><div class="pain-head"><span class="pain-ic"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="16" width="38" height="25" rx="6" fill="#34106B"/><rect x="15" y="10" width="11" height="6" rx="2" fill="#6D28D9"/><circle cx="24" cy="28" r="8.5" fill="#0F172A" stroke="#F7C928" stroke-width="2.5"/><circle cx="24" cy="28" r="3.5" fill="#64748B"/><circle cx="38" cy="21" r="2" fill="#F7C928"/><path d="M39 5l.9 2.3L42.2 8.2l-2.3.9L39 11.5l-.9-2.4-2.3-.9 2.3-.9z" fill="#FDE68A"/><path d="M8 22l4-2M8 30h4" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/></svg></span></span><b>Fotos oscuras y apuradas</b></div>Tu Instagram no demuestra lo bueno que es tu trabajo: fotos oscuras, tomadas a la carrera, sin un estilo que te identifique.</div>
+      <div class="pain p-palette"><div class="pain-head"><span class="pain-ic"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="15" cy="15" r="8" fill="#EC4899"/><circle cx="33" cy="15" r="8" fill="#14B8A6"/><circle cx="15" cy="33" r="8" fill="#F7C928"/><circle cx="33" cy="33" r="8" fill="#6D28D9"/><text x="11.5" y="19" font-family="Montserrat,sans-serif" font-size="10" font-weight="900" fill="#fff">A</text><text x="30" y="19" font-family="Montserrat,sans-serif" font-size="9" font-weight="700" fill="#fff">a</text><text x="12" y="37" font-family="Montserrat,sans-serif" font-size="10" font-weight="900" fill="#4B1178">A</text><text x="30.5" y="37" font-family="Montserrat,sans-serif" font-size="9" font-weight="700" fill="#fff">a</text></svg></span></span><b>Cada publicación, un negocio distinto</b></div>Cada foto sale con colores y letras diferentes, como si fueran negocios diferentes, y nadie reconoce que eres tú.</div>
+      <div class="pain p-cal"><div class="pain-head"><span class="pain-ic"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="9" width="36" height="33" rx="6" fill="#fff" stroke="#94A3B8" stroke-width="2.5"/><path d="M6 15a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v4H6z" fill="#94A3B8"/><circle cx="15" cy="27" r="2.4" fill="#E2E8F0"/><circle cx="24" cy="27" r="2.4" fill="#E2E8F0"/><circle cx="33" cy="27" r="2.4" fill="#E2E8F0"/><circle cx="32" cy="36" r="7" fill="#F7C928" stroke="#4B1178" stroke-width="2"/><path d="M32 32v4l3 2" stroke="#4B1178" stroke-width="2" stroke-linecap="round"/><path d="M12 34l6 6M18 34l-6 6" stroke="#DC2626" stroke-width="2.4" stroke-linecap="round"/></svg></span></span><b>Semanas sin publicar</b></div>Entre pedidos y clientes no te queda tiempo de pensar qué poner, y tu cuenta se queda quieta justo cuando más necesitas vender.</div>
+      <div class="pain p-price"><div class="pain-head"><span class="pain-ic"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 5h19l15 15-19 19L9 24z" fill="#F7C928" stroke="#B45309" stroke-width="2.2"/><circle cx="18" cy="14" r="3.4" fill="#fff"/><text x="17" y="35" font-family="Montserrat,sans-serif" font-size="17" font-weight="900" fill="#4B1178">$</text><circle cx="34" cy="13" r="7" fill="#FCE7F3"/><circle cx="31.5" cy="12" r="1.2" fill="#4B1178"/><circle cx="36.5" cy="12" r="1.2" fill="#4B1178"/><path d="M31 16c1.5-1.2 4.5-1.2 6 0" stroke="#EC4899" stroke-width="1.8" stroke-linecap="round"/></svg></span></span><b>Pena de cobrar lo que vale</b></div>Le dedicas horas a tu negocio… y a la hora de decir el precio te da pena, como si cobrar bien fuera un favor que pides.</div>
+      <div class="pain p-scissors"><div class="pain-head"><span class="pain-ic"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="9" width="34" height="30" rx="6" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2.4" stroke-dasharray="5 4"/><path d="M24 15l2.3 4.8 5.2.7-3.8 3.6 1 5.2L24 26.8l-4.7 2.5 1-5.2-3.8-3.6 5.2-.7z" fill="#CBD5E1"/><path d="M35 31a8 8 0 1 1-2.2-5.6" stroke="#E10FC5" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M36 21v6h-6" stroke="#E10FC5" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><b>Un logo que ya no eres tú</b></div>Un logo improvisado, hecho a la carrera, o que ya no se parece en nada a lo que vendes hoy.</div>
+    </div>
+    <p class="pain-close">No es un problema de talento: <span>tu trabajo ya es bueno.</span> Es un problema de cómo se ve — y eso se resuelve en un día, con las herramientas correctas.</p>
+  </div>
+</section>
+
+<!-- CONCEPTO -->
+<section class="section" id="concepto">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">El concepto · No vendemos IA, vendemos avance</span>
+      <h2>Llegas improvisando. Te vas con tu marca resuelta.</h2>
+      <p class="lead">En solo un día lograrás hacer todo...</p>
+    </div>
+    <div class="vs">
+      <div class="vs-card from">
+        <h3><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="23" cy="25" r="16" fill="#F7C928" stroke="#B45309" stroke-width="2.2"/><path d="M19.5 21l-5 3 5 3M28.5 21l5 3-5 3" stroke="#4B1178" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 34.5l4-2.6 4 2.6 4-2.6 4 2.6" stroke="#4B1178" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 4c1.9 2.8 3.2 5 3.2 6.8a3.2 3.2 0 1 1-6.4 0C36.8 9 38.1 6.8 40 4z" fill="#38BDF8"/></svg></span> Llegas con…</h3>
+        <ul class="vs-list">
+          <li><span class="ic">✕</span>Tu trabajo es de calidad, pero en la foto se ve como cualquiera</li>
+          <li><span class="ic">✕</span>Tu Instagram no demuestra lo bueno que es tu trabajo: fotos oscuras, apuradas, sin tu estilo</li>
+          <li><span class="ic">✕</span>Un logo improvisado, hecho a la carrera, o que ya no se parece a lo que vendes hoy</li>
+          <li><span class="ic">✕</span>Cada publicación con colores y letras distintas, como si fueran negocios diferentes</li>
+          <li><span class="ic">✕</span>Semanas sin publicar porque entre pedidos y clientes no te queda tiempo de pensar qué poner</li>
+          <li><span class="ic">✕</span>Pena o miedo de grabarte mostrando tu proceso y de cobrar lo que vale tu trabajo</li>
+        </ul>
+      </div>
+      <div class="vs-card to">
+        <h3><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 2.5c5.2 4.6 8.2 11.2 8.2 19.3L24 29.5l-8.2-7.7C15.8 13.7 18.8 7.1 24 2.5z" fill="#6D28D9"/><circle cx="24" cy="16.5" r="4.6" fill="#fff" stroke="#E10FC5" stroke-width="2.2"/><path d="M15.8 21.5c-3.2 2.2-5.2 6-5.7 10.6l5.7-2.4M32.2 21.5c3.2 2.2 5.2 6 5.7 10.6l-5.7-2.4" fill="#E10FC5"/><path d="M19.8 33.5c.2 4.2 1.6 7.6 4.2 10.5 2.6-2.9 4-6.3 4.2-10.5L24 36.2z" fill="#F7C928"/><path d="M22 37.5c.3 2.2.9 3.9 2 5.3 1.1-1.4 1.7-3.1 2-5.3l-2 1.4z" fill="#F97316"/></svg></span> Te vas con…</h3>
+        <ul class="vs-list">
+          <li><span class="ic">✓</span>Tu identidad visual definida: colores y estilo que se reconocen en cada publicación, foto y pieza de tu negocio</li>
+          <li><span class="ic">✓</span>Tu logo creado con IA, pensado para tu emprendimiento</li>
+          <li><span class="ic">✓</span>Tu Brand Kit armado para usarlo en cada foto, empaque e historia</li>
+          <li><span class="ic">✓</span>1 post listo para publicar con un producto o servicio tuyo real</li>
+          <li><span class="ic">✓</span>1 carrusel terminado enseñando algo útil de lo que haces o contando tu historia</li>
+          <li><span class="ic">✓</span>1 reel producido con apoyo de IA mostrando tu proceso o tu antes y después</li>
+          <li><span class="ic">✓</span>Prompts reutilizables con ejemplos de tu rubro y plan de 7 días</li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top:26px"><h2 style="margin-bottom:6px">Muestra del trabajo de mis alumnas</h2><div class="gallery-grid"><figure class="gallery-item" style="margin:0"><img src="assets/carinitas.png" alt="Post de Carinitas, trabajo de una alumna: tres scrunchies de satén en tonos rosados sobre pedestales rosas, con el texto «Scrunchies para darle un toque especial a tu look» y «Elige tu favorito»" style="width:100%;height:auto;display:block"></figure><figure class="gallery-item" style="margin:0"><img src="assets/deconails.png" alt="Flyer de Deconails by Genesis, trabajo de una alumna: «Luce tus Manos y Pies Impecables con un Toque de Elegancia» — manicure, pedicure, nivelación y jelly tips, servicio a domicilio" style="width:100%;height:auto;display:block"></figure><figure class="gallery-item" style="margin:0"><video class="reel-video" src="assets/reel-alumna.mp4" poster="assets/reel-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Reel de una alumna presentando su cartera" style="width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000"></video></figure></div></div>
+  </div>
+</section>
+
+<!-- AGENDA -->
+<section class="section" id="agenda" style="padding-top:8px">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">Pensum · Online en vivo</span>
+      <h2>Pensum oficial: cada módulo entrega algo</h2>
+      <p class="lead">Lunes 21 de diciembre · Por videollamada, desde donde estés · Con entregable obligatorio al cierre de cada bloque</p>
+    </div>
+    <div class="agenda">
+      <div class="ag-row"><div class="ag-dot"></div><div class="ag-body"><span class="t">Bienvenida y diagnóstico de marca</span><div class="d">Entregable: diagnóstico — qué quieres mejorar</div></div></div>
+      <div class="ag-row"><div class="ag-dot"></div><div class="ag-body"><span class="t">Módulo 1 · IA para emprendedores</span><div class="d">Entregable: tu asistente de IA configurado</div></div></div>
+      <div class="ag-row"><div class="ag-dot"></div><div class="ag-body"><span class="t">Módulo 2 · Logo Lab: tu logo con IA</span><div class="d">Entregable: concepto de logo elegido</div></div></div>
+      <div class="ag-row"><div class="ag-dot"></div><div class="ag-body"><span class="t">Módulo 3 · Brand Kit</span><div class="d">Entregable: mini Brand Kit de tu marca</div></div></div>
+      <div class="ag-row"><div class="ag-dot"></div><div class="ag-body"><span class="t">Módulo 4 · Post estratégico</span><div class="d">Entregable: 1 post terminado</div></div></div>
+      <div class="ag-row star"><div class="ag-dot"></div><div class="ag-body"><span class="t">Módulo 5 · Carrusel Maker</span><span class="star-badge">★ NUEVO EN V3</span><div class="d">Entregable: 1 carrusel + 3 tipos + 100 ganchos</div></div></div>
+      <div class="ag-row star"><div class="ag-dot"></div><div class="ag-body"><span class="t">Módulo 6 · Reel Factory con IA</span><span class="star-badge">★ NUEVO EN V3</span><div class="d">Entregable: 1 reel + 3 modelos + 100 hooks</div></div></div>
+      <div class="ag-row"><div class="ag-dot"></div><div class="ag-body"><span class="t">Módulo 7 · Tu kit de producción con IA</span><div class="d">Entregable: kit de prompts + plan de 7 días + historias por lote</div></div></div>
+      <div class="ag-row"><div class="ag-dot"></div><div class="ag-body"><span class="t">Cierre, certificados y carta de manifestación</span><div class="d">Entregable: certificado, QR del kit y tu carta 2027</div></div></div>
+    </div>
+    <div class="rule">Saldrás con tu logo hecho, tu brand kit, tu calendario de contenido y tu identidad visual definida, además de 3 modelos de reel con guion y prompt, 3 tipos de carrusel con fórmula, 200 ganchos listos y 100 prompts efectivos —todos con ejemplos de emprendimientos como el tuyo— para no quedarte nunca sin ideas.</div>
+  </div>
+</section>
+
+<!-- MODULOS -->
+<section class="section" id="modulos" style="padding-top:8px">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">7 módulos · 8 horas · 100% práctica</span>
+      <h2>Lo que vas a crear, módulo a módulo</h2>
+    </div>
+    <div class="mod-grid">
+      <article class="mod"><div class="mod-top"><span class="mod-ic"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="14" width="28" height="24" rx="9" fill="#6D28D9"/><path d="M24 14V7" stroke="#4B1178" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="5" r="3" fill="#F7C928"/><circle cx="18" cy="25" r="3" fill="#fff"/><circle cx="30" cy="25" r="3" fill="#fff"/><path d="M18 32c2 2 10 2 12 0" stroke="#F7C928" stroke-width="2.5" stroke-linecap="round"/><rect x="5" y="23" width="5" height="9" rx="2.5" fill="#E10FC5"/><rect x="38" y="23" width="5" height="9" rx="2.5" fill="#E10FC5"/><path d="M40 8l.9 2.2 2.3.9-2.3.9L40 14.2l-.9-2.2-2.3-.9 2.3-.9z" fill="#F7C928"/></svg></span></span><span class="time">40 min</span></div><div class="num">1</div><h3>IA para emprendedores</h3><p>Qué es la IA sin tecnicismos, cómo pedir bien (contexto, objetivo, rol, estilo, formato), cómo corregir resultados y qué no compartir.</p><div class="deliv"><span>Práctica →</span> configuras tu asistente con lo que haces de verdad: qué vendes u ofreces, para quién lo haces, cuánto tiempo te toma y tu tono al atender a tus clientes.</div></article>
+      <article class="mod"><div class="mod-top"><span class="mod-ic"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M28 6l14 14-8 3-3 8z" fill="#E10FC5"/><path d="M28 6L14 28l-3 11 11-3L36 22" fill="#4B1178" opacity=".14"/><path d="M18 18l12 12" stroke="#F7C928" stroke-width="3" stroke-linecap="round"/><path d="M12 34l1.5 3.5L17 39l-3.5 1.5L12 44l-1.5-3.5L7 39l3.5-1.5z" fill="#F7C928"/><circle cx="36" cy="36" r="6" fill="#F7C928"/><path d="M33.5 36l2 2 3.5-4" stroke="#4B1178" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span class="time">60 min</span></div><div class="num">2</div><h3>Logo Lab: tu logo con IA</h3><p>Qué hace funcional a un logo, estilos y prompt de logo. Generas brief, 3 conceptos, variaciones y eliges el final.</p><div class="deliv"><span>Aviso honesto →</span> para registrar la marca, el logo debe revisarse y vectorizarse; la IA no garantiza exclusividad legal.</div></article>
+      <article class="mod"><div class="mod-top"><span class="mod-ic"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 5a19 19 0 1 0 0 38c2 0 3-1.5 3-3.2 0-2.8-3-3.6-3-6.3 0-2 1.6-3.5 4-3.5h4.5A10.5 10.5 0 0 0 43 18.5C42.6 11 34 5 24 5Z" fill="#F7ECD9" stroke="#D97706" stroke-width="2"/><circle cx="15" cy="17" r="4" fill="#E10FC5"/><circle cx="25" cy="12" r="4" fill="#6D28D9"/><circle cx="34" cy="17" r="4" fill="#14B8A6"/><circle cx="14" cy="28" r="4" fill="#F7C928"/></svg></span></span><span class="time">45 min</span></div><div class="num">3</div><h3>Brand Kit</h3><p>Colores que comunican, combinaciones, tipografías, personalidad y estilo fotográfico para tus productos.</p><div class="deliv"><span>Práctica →</span> armas tu Brand Kit para que todo lo que publiques se reconozca al instante: en la foto, en el empaque y en las historias.</div></article>
+      <article class="mod"><div class="mod-top"><span class="mod-ic"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="13" y="5" width="22" height="38" rx="5" fill="#fff" stroke="#4B1178" stroke-width="2.5"/><rect x="16" y="10" width="16" height="13" rx="2" fill="#FCE7F3"/><circle cx="24" cy="16.5" r="4.5" fill="#E10FC5"/><circle cx="24" cy="16.5" r="2" fill="#F7C928"/><path d="M17 28h14M17 32h9" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/><rect x="17" y="36" width="14" height="4" rx="2" fill="#F7C928"/><path d="M39 10l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" fill="#E10FC5"/></svg></span></span><span class="time">60 min</span></div><div class="num">4</div><h3>Post estratégico</h3><p>Por qué una foto preciosa de tu trabajo a veces pasa desapercibida: objetivo, gancho, beneficio y llamado a la acción. Estructura: Atención, Problema o deseo, Solución, Acción.</p><div class="deliv"><span>Entregable →</span> 1 post terminado con algo tuyo real: tu producto o servicio de la semana, una promoción de temporada, un antes y después o ese cupo que quieres llenar. Fórmula: 1 gancho + 1 beneficio + 1 prueba + 1 acción clara.</div></article>
+      <article class="mod"><div class="mod-top"><span class="mod-ic"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="9" width="20" height="26" rx="4" fill="#6D28D9"/><rect x="11" y="13" width="20" height="26" rx="4" fill="#EC4899" opacity=".92"/><rect x="5" y="17" width="20" height="26" rx="4" fill="#F7C928"/><circle cx="15" cy="25" r="3.5" fill="#fff"/><path d="M8 34h14M8 38h9" stroke="#4B1178" stroke-width="2" stroke-linecap="round"/><path d="M36 36l6 4-6 4" stroke="#4B1178" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span class="time">50 min</span></div><div class="num">5</div><h3>Carrusel Maker ★</h3><p>3 tipos de carrusel con fórmula lámina por lámina, ejemplo y prompt, todos con ideas de tu negocio: uno para enseñar algo útil, uno para conectar con tu historia y uno para vender tus productos o servicios.</p><div class="deliv"><span>Entregable →</span> 1 carrusel terminado + las 3 fórmulas + los 3 prompts.</div></article>
+      <article class="mod"><div class="mod-top"><span class="mod-ic"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="4" width="20" height="40" rx="6" fill="#34106B"/><rect x="17" y="9" width="14" height="26" rx="3" fill="#7C3AED"/><path d="M21 16l9 6-9 6z" fill="#F7C928"/><circle cx="24" cy="39" r="2" fill="#F7C928"/><rect x="5" y="10" width="6" height="28" rx="2" fill="#F7ECD9" stroke="#6D28D9" stroke-width="1.6"/><rect x="37" y="10" width="6" height="28" rx="2" fill="#F7ECD9" stroke="#6D28D9" stroke-width="1.6"/><circle cx="8" cy="16" r="1.4" fill="#6D28D9"/><circle cx="8" cy="24" r="1.4" fill="#6D28D9"/><circle cx="8" cy="32" r="1.4" fill="#6D28D9"/><circle cx="40" cy="16" r="1.4" fill="#6D28D9"/><circle cx="40" cy="24" r="1.4" fill="#6D28D9"/><circle cx="40" cy="32" r="1.4" fill="#6D28D9"/></svg></span></span><span class="time">70 min</span></div><div class="num">6</div><h3>Reel Factory con IA ★</h3><p>3 modelos de reel con fórmula en segundos, guion ejemplo y prompt, pensados para grabar en tu espacio de trabajo, con lo que ya tienes: elige el modelo, rellena el guion, graba. Gancho en 3 segundos y edición en CapCut.</p><div class="deliv"><span>Entregable →</span> 1 reel listo para publicar mostrando tu proceso, tu antes y después o un truco rápido + los 3 modelos guardados.</div></article>
+      <article class="mod" style="grid-column:1/-1"><div class="mod-top"><span class="mod-ic"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="18" width="36" height="22" rx="5" fill="#F59E0B"/><rect x="6" y="26" width="36" height="4" fill="#B45309"/><path d="M17 18v-3a7 7 0 0 1 14 0v3" stroke="#4B1178" stroke-width="3.5" fill="none"/><rect x="20" y="28" width="8" height="6" rx="2" fill="#F7C928" stroke="#4B1178" stroke-width="1.6"/><path d="M12 12l6 6M36 10l-4 6 4 3 4-6z" stroke="#6D28D9" stroke-width="2.4" stroke-linecap="round"/></svg></span></span><span class="time">30 min</span></div><div class="num">7</div><h3>Tu kit de producción con IA + Historias por lote</h3><p>Para que al día siguiente nadie diga “chévere, pero no sé cómo repetirlo”: organizar prompts, reutilizar el Brand Kit, convertir un post en carrusel y un carrusel en reel, banco de ideas y rutina realista. Cierre del módulo: historias por lote con IA — 7 días de historias en una sentada.</p><div class="deliv"><span>Entregable →</span> kit de prompts + mini planificación de los próximos 7 días + 7 ideas listas.</div></article>
+    </div>
+    <div class="info-card" style="margin-top:20px">
+      <h3><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="18" width="36" height="22" rx="5" fill="#F59E0B"/><rect x="6" y="26" width="36" height="4" fill="#B45309"/><path d="M17 18v-3a7 7 0 0 1 14 0v3" stroke="#4B1178" stroke-width="3.5" fill="none"/><rect x="20" y="28" width="8" height="6" rx="2" fill="#F7C928" stroke="#4B1178" stroke-width="1.6"/><path d="M12 12l6 6M36 10l-4 6 4 3 4-6z" stroke="#6D28D9" stroke-width="2.4" stroke-linecap="round"/></svg></span> Herramientas: un solo ecosistema, sin sobrecargar</h3>
+      <ul class="check-list">
+        <li><span class="ic">✓</span><span><strong>ChatGPT / Gemini:</strong> ideas para tus productos, textos para tus fotos, respuestas para clientes, prompts y guiones.</span></li>
+        <li><span class="ic">✓</span><span><strong>Diseño con IA:</strong> Brand Kit, post, carrusel, historias y piezas para tus empaques y tu perfil.</span></li>
+        <li><span class="ic">✓</span><span><strong>CapCut:</strong> edición del reel de tu proceso, subtítulos, ritmo y video vertical desde el celular.</span></li>
+        <li><span class="ic">✓</span><span><strong>Regla:</strong> nadie necesita cancelar 5 suscripciones para hacer el curso; todo se trabaja con cuentas gratuitas. Adobe Firefly y otras IA de imagen se muestran solo como alternativa.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- BANCOS -->
+<section class="section" id="bancos" style="padding-top:8px">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">Bancos de ideas ★ Nuevo en v3</span>
+      <h2>Nunca más te quedes sin cómo empezar</h2>
+      <p class="lead">El hook decide en 3 segundos si te ven o te pasan. En el curso recibes los bancos completos, agrupados por lo que provocan, con ejemplos pensados para emprendimientos reales como el tuyo —no frases genéricas de marketing—. Aquí ves solo una muestra de 3 por categoría:</p>
+    </div>
+    <div class="bank-grid">
+      <div class="bank"><div class="big">100</div><h3>Hooks para reels</h3><p>En 5 categorías de 20: lo que provocan en tu cliente, con frases de tu rubro.</p><ul><li>Dolor — la que siente el problema se queda: el trabajo que no se ve bien en fotos, lo cobrado muy barato</li><li>Curiosidad — la que quiere el secreto de tu oficio se queda</li><li>Promesa / Resultado — la que quiere ese resultado para ella se queda</li><li>Historia — la que también empezó desde su casa se queda</li><li>Pregunta / Reto — la que responde ya está dentro</li></ul></div>
+      <div class="bank"><div class="big">100</div><h3>Ganchos para carruseles con CTA</h3><p>La portada y el cierre, ya escritos: guardar, comentar o escribirte para encargar o agendar.</p><ul><li>25 Educativos — trucos de tu oficio que enseñan y se guardan</li><li>25 Ventas — presentan tus pedidos, cupos y temporadas y cierran</li><li>25 Historia — tu camino como emprendedora, conecta y genera confianza</li><li>25 Autoridad / Errores — errores comunes de tus clientes, posicionan y se comparten</li></ul></div>
+      <div class="bank"><div class="big">90</div><h3>Ideas para 3 meses</h3><p>Tu contenido ya está pensado para tu día a día: elige una idea, elige un hook, graba tu proceso o monta la foto de tu trabajo.</p><ul><li>30 ideas de reels: procesos, antes y después y trucos de tu oficio</li><li>30 ideas de carruseles: tips, historias y ventas de tus pedidos y cupos</li><li>30 ideas de historias: tu día trabajando y atendiendo clientes</li><li>100 ganchos × 3 tipos = 300 carruseles posibles sin repetirte</li></ul></div>
+    </div>
+    <div class="hook-explorer">
+      <h3><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="4" width="20" height="40" rx="6" fill="#34106B"/><rect x="17" y="9" width="14" height="26" rx="3" fill="#7C3AED"/><path d="M21 16l9 6-9 6z" fill="#F7C928"/><circle cx="24" cy="39" r="2" fill="#F7C928"/><rect x="5" y="10" width="6" height="28" rx="2" fill="#F7ECD9" stroke="#6D28D9" stroke-width="1.6"/><rect x="37" y="10" width="6" height="28" rx="2" fill="#F7ECD9" stroke="#6D28D9" stroke-width="1.6"/><circle cx="8" cy="16" r="1.4" fill="#6D28D9"/><circle cx="8" cy="24" r="1.4" fill="#6D28D9"/><circle cx="8" cy="32" r="1.4" fill="#6D28D9"/><circle cx="40" cy="16" r="1.4" fill="#6D28D9"/><circle cx="40" cy="24" r="1.4" fill="#6D28D9"/><circle cx="40" cy="32" r="1.4" fill="#6D28D9"/></svg></span> Te dejo una muestra:</h3>
+      <div class="hook-chips" id="hookChips">
+        <button class="hook-chip" aria-pressed="true" data-cat="dolor">Dolor</button>
+        <button class="hook-chip" aria-pressed="false" data-cat="curiosidad">Curiosidad</button>
+        <button class="hook-chip" aria-pressed="false" data-cat="promesa">Promesa</button>
+        <button class="hook-chip" aria-pressed="false" data-cat="historia">Historia</button>
+        <button class="hook-chip" aria-pressed="false" data-cat="pregunta">Pregunta / Reto</button>
+      </div>
+      <ul class="hook-list" id="hookList"></ul>
+      <p style="margin-top:16px;color:#d9ccff;font-weight:500;font-size:.9rem">Esto es solo el adelanto. Los 100 hooks completos, con la guía para usarlos semana a semana, vienen en tu kit digital al inscribirte.</p>
+    </div>
+  </div>
+</section>
+
+<!-- KIT -->
+<section class="section" id="kit" style="padding-top:8px">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">Regalos · Tarjeta física con código QR</span>
+      <h2>¿Ya entraste?<br>Recibe tu tarjeta de regalo 🎁</h2>
+      <p class="lead">Escanea el código QR y mira todo lo que te llevas:</p>
+    </div>
+  </div>
+  <div class="gift-stage">
+    <div class="wrap">
+      <div class="gift-card-wrap"><img src="assets/tarjeta-regalo.png" alt="Mano sosteniendo la tarjeta de regalo morada de Franyeli Gutiérrez con el texto «Reclama tus regalos» y el código QR"></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="kit-grid">
+      <div class="kit-item"><span class="kit-ic"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 6h24a4 4 0 0 1 4 4v32H14a4 4 0 0 1-4-4z" fill="#6D28D9"/><path d="M10 6v32a4 4 0 0 0 4 4h24V10" fill="#4B1178"/><rect x="16" y="13" width="16" height="10" rx="2" fill="#F7C928"/><path d="M18 30h14M18 35h10" stroke="#EDE9FE" stroke-width="2.2" stroke-linecap="round"/><path d="M36 6l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="#E10FC5"/></svg></span></span><div class="n">01</div><h3>Promptbook completo</h3><p>Todos los prompts del curso, listos para copiar y con ejemplos de tu rubro.</p></div>
+      <div class="kit-item"><span class="kit-ic"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="19" fill="#6D28D9"/><path d="M27 7L13 27h9l-2 14 15-21h-9z" fill="#F7C928"/></svg></span></span><div class="n">02</div><h3>100 hooks para reels</h3><p>Dolor, curiosidad, promesa, historia y pregunta/reto, escritos para emprendimientos reales como el tuyo.</p></div>
+      <div class="kit-item"><span class="kit-ic"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="18" fill="#fff" stroke="#E2E8F0" stroke-width="2"/><circle cx="24" cy="24" r="13" fill="#EC4899"/><circle cx="24" cy="24" r="8" fill="#fff"/><circle cx="24" cy="24" r="4" fill="#F7C928"/><path d="M24 24L38 10" stroke="#4B1178" stroke-width="3" stroke-linecap="round"/><path d="M38 10l-7-1 1 7z" fill="#14B8A6"/></svg></span></span><div class="n">03</div><h3>100 ganchos para carruseles con CTA</h3><p>Educativos, ventas, historia y autoridad/errores.</p></div>
+      <div class="kit-item"><span class="kit-ic"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="4" width="20" height="40" rx="6" fill="#34106B"/><rect x="17" y="9" width="14" height="26" rx="3" fill="#7C3AED"/><path d="M21 16l9 6-9 6z" fill="#F7C928"/><circle cx="24" cy="39" r="2" fill="#F7C928"/><rect x="5" y="10" width="6" height="28" rx="2" fill="#F7ECD9" stroke="#6D28D9" stroke-width="1.6"/><rect x="37" y="10" width="6" height="28" rx="2" fill="#F7ECD9" stroke="#6D28D9" stroke-width="1.6"/><circle cx="8" cy="16" r="1.4" fill="#6D28D9"/><circle cx="8" cy="24" r="1.4" fill="#6D28D9"/><circle cx="8" cy="32" r="1.4" fill="#6D28D9"/><circle cx="40" cy="16" r="1.4" fill="#6D28D9"/><circle cx="40" cy="24" r="1.4" fill="#6D28D9"/><circle cx="40" cy="32" r="1.4" fill="#6D28D9"/></svg></span></span><div class="n">04</div><h3>Modelos de reel</h3><p>Antes/Después, Tutorial Exprés e Historia, con guion y prompt.</p></div>
+      <div class="kit-item"><span class="kit-ic"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="9" width="20" height="26" rx="4" fill="#6D28D9"/><rect x="11" y="13" width="20" height="26" rx="4" fill="#EC4899" opacity=".92"/><rect x="5" y="17" width="20" height="26" rx="4" fill="#F7C928"/><circle cx="15" cy="25" r="3.5" fill="#fff"/><path d="M8 34h14M8 38h9" stroke="#4B1178" stroke-width="2" stroke-linecap="round"/><path d="M36 36l6 4-6 4" stroke="#4B1178" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><div class="n">05</div><h3>Tipos de Carruseles</h3><p>Educativo, Historia y Ventas, con fórmula y prompt.</p></div>
+      <div class="kit-item"><span class="kit-ic"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 5a13 13 0 0 1 7 24c-1.2 1-2 2-2 4H19c0-2-.8-3-2-4a13 13 0 0 1 7-24Z" fill="#F7C928"/><path d="M19 37h10M20 42h8" stroke="#4B1178" stroke-width="3" stroke-linecap="round"/><path d="M24 14v9M18 18l4 4M30 18l-4 4" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"/></svg></span></span><div class="n">06</div><h3>Banco de 90 ideas</h3><p>30 de reels + 30 de carruseles + 30 de historias, con ejemplos de emprendimientos como el tuyo.</p></div>
+      <div class="kit-item"><span class="kit-ic"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="13" y="5" width="22" height="38" rx="5" fill="#34106B"/><circle cx="17" cy="12" r="3.2" fill="none" stroke="#E10FC5" stroke-width="2"/><circle cx="24" cy="12" r="3.2" fill="none" stroke="#F7C928" stroke-width="2"/><circle cx="31" cy="12" r="3.2" fill="none" stroke="#14B8A6" stroke-width="2"/><rect x="17" y="20" width="14" height="14" rx="3" fill="#F7ECD9"/><path d="M20 30l4-4 3 3 2-2 2 3" stroke="#6D28D9" stroke-width="2" fill="none"/></svg></span></span><div class="n">07</div><h3>Historias por lote con IA</h3><p>30 ideas para tu día a día de pedidos y clientes.</p></div>
+      <div class="kit-item"><span class="kit-ic"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 40S7 30 7 18.5A9.5 9.5 0 0 1 24 13a9.5 9.5 0 0 1 17 5.5C41 30 24 40 24 40Z" fill="#EC4899"/><path d="M36 7l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="#F7C928"/><path d="M15 20c0-3 2-5 4-5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span></span><div class="n">08</div><h3>100 afirmaciones para emprendedoras</h3><p>PDF: confianza, disciplina, dinero, miedo, acción y autoestima —incluida la confianza para cobrar lo que vale tu trabajo—. Una por página, usable como fondo de pantalla.</p></div>
+      <div class="kit-item"><span class="kit-ic"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="9" width="36" height="33" rx="6" fill="#fff" stroke="#6D28D9" stroke-width="2.5"/><path d="M6 15a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v4H6z" fill="#6D28D9"/><circle cx="15" cy="28" r="3" fill="#E10FC5"/><circle cx="24" cy="28" r="3" fill="#F7C928"/><circle cx="33" cy="28" r="3" fill="#14B8A6"/><circle cx="15" cy="36" r="3" fill="#F7C928"/><circle cx="24" cy="36" r="3" fill="#6D28D9"/></svg></span></span><div class="n">09</div><h3>Calendario de contenido de 30 días</h3><p>30 ideas ligadas a tu producción real: pedidos, temporadas, cupos y fechas especiales, para no quedarte en blanco.</p></div>
+      <div class="kit-item"><span class="kit-ic"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 5a19 19 0 1 0 0 38c2 0 3-1.5 3-3.2 0-2.8-3-3.6-3-6.3 0-2 1.6-3.5 4-3.5h4.5A10.5 10.5 0 0 0 43 18.5C42.6 11 34 5 24 5Z" fill="#F7ECD9" stroke="#D97706" stroke-width="2"/><circle cx="15" cy="17" r="4" fill="#E10FC5"/><circle cx="25" cy="12" r="4" fill="#6D28D9"/><circle cx="34" cy="17" r="4" fill="#14B8A6"/><circle cx="14" cy="28" r="4" fill="#F7C928"/></svg></span></span><div class="n">10</div><h3>Plantilla de Brand Kit</h3><p>Lista para usar.</p></div>
+      <div class="kit-item"><span class="kit-ic"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="11" y="7" width="26" height="36" rx="4" fill="#fff" stroke="#6D28D9" stroke-width="2.5"/><rect x="17" y="4" width="14" height="7" rx="3" fill="#F7C928"/><path d="M16 19l2.5 2.5L23 17M16 29l2.5 2.5L23 27" stroke="#14B8A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 19h7M27 29h7" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round"/></svg></span></span><div class="n">11</div><h3>Checklist de publicación</h3><p>Diseño, texto, CTA y legibilidad, pensado para fotos de tus productos y trabajos.</p></div>
+      <div class="kit-item"><span class="kit-ic"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="16" width="38" height="24" rx="6" fill="#6D28D9"/><rect x="15" y="10" width="11" height="6" rx="2" fill="#4B1178"/><circle cx="24" cy="28" r="8" fill="#F7ECD9"/><circle cx="24" cy="28" r="4.5" fill="#34106B"/><circle cx="24" cy="28" r="1.8" fill="#7DD3FC"/><rect x="29" y="29" width="9" height="8" rx="1.5" fill="#F7C928"/><path d="M29 32h9" stroke="#B45309" stroke-width="1.6"/></svg></span></span><div class="n">12</div><h3>Guía de fotografía de producto</h3><p>Con el celular: cómo fotografiar tus productos y tu trabajo para que se vean tan bien como son.</p></div>
+      <div class="kit-item"><span class="kit-ic"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="7" width="34" height="34" rx="5" fill="#fff" stroke="#E2E8F0" stroke-width="2"/><rect x="13" y="28" width="6" height="8" rx="1.5" fill="#14B8A6"/><rect x="21" y="22" width="6" height="14" rx="1.5" fill="#6D28D9"/><rect x="29" y="16" width="6" height="20" rx="1.5" fill="#EC4899"/><path d="M12 24l9-7 7 3 8-8" stroke="#F59E0B" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M31 12h6v6" stroke="#F59E0B" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><div class="n">13</div><h3>Plan de acción de 7 días</h3><p>Para activar tu marca apenas termines.</p></div>
+      <div class="kit-item"><span class="kit-ic"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 5l2.6 7.4L34 15l-7.4 2.6L24 25l-2.6-7.4L14 15l7.4-2.6z" fill="#F7C928"/><path d="M36 24l1.4 4 4 1.4-4 1.4L36 35l-1.4-4.2-4-1.4 4-1.4z" fill="#E10FC5"/><path d="M12 30l1.2 3.4L16.6 34.6l-3.4 1.2L12 39l-1.2-3.2-3.4-1.2 3.4-1.2z" fill="#6D28D9"/></svg></span></span><div class="n">14</div><h3>100 prompts efectivos</h3><p>5 categorías: tu marca, contenido y calendario, carruseles y reels, historias y comunidad, ventas —con ejemplos para responder clientes, presentar precios y llenar cupos—.</p></div>
+      <div class="kit-item"><span class="kit-ic"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="20" width="30" height="22" rx="3" fill="#E10FC5"/><rect x="6" y="13" width="36" height="8" rx="3" fill="#6D28D9"/><rect x="21" y="13" width="6" height="29" fill="#F7C928"/><path d="M24 13c-6 0-9-2-9-5 0-2.5 3.5-3.5 6-1.5C23 8.5 24 13 24 13zM24 13c6 0 9-2 9-5 0-2.5-3.5-3.5-6-1.5C25 8.5 24 13 24 13z" fill="#F7C928"/></svg></span></span><div class="n">15</div><h3>Carta de manifestación 2027</h3><p>Bonus en PDF imprimible que te envío apenas confirmas tu cupo. Ver sección abajo ↓</p></div>
+    </div>
+    <div class="coupons">
+      <h3><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="20" width="30" height="22" rx="3" fill="#E10FC5"/><rect x="6" y="13" width="36" height="8" rx="3" fill="#6D28D9"/><rect x="21" y="13" width="6" height="29" fill="#F7C928"/><path d="M24 13c-6 0-9-2-9-5 0-2.5 3.5-3.5 6-1.5C23 8.5 24 13 24 13zM24 13c6 0 9-2 9-5 0-2.5-3.5-3.5-6-1.5C25 8.5 24 13 24 13z" fill="#F7C928"/></svg></span> Cupones incluidos</h3>
+      <ul>
+        <li>10% en el próximo curso de edición de video</li>
+        <li>10% en el curso Crea, Lanza y Vende</li>
+        <li>Descuento en franelas y promocionales con el logo de tu marca en <strong>Confecciones Alba</strong></li>
+        <li>Pack de plantillas listo para usar + el Planificador PRO incluido dentro del curso (no se vende suelto)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CARTA -->
+<section class="section" id="carta" style="padding-top:8px">
+  <div class="wrap">
+    <div class="letter">
+      <div class="letter-grid">
+        <div>
+          <span class="gift-tag"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="20" width="30" height="22" rx="3" fill="#E10FC5"/><rect x="6" y="13" width="36" height="8" rx="3" fill="#6D28D9"/><rect x="21" y="13" width="6" height="29" fill="#F7C928"/><path d="M24 13c-6 0-9-2-9-5 0-2.5 3.5-3.5 6-1.5C23 8.5 24 13 24 13zM24 13c6 0 9-2 9-5 0-2.5-3.5-3.5-6-1.5C25 8.5 24 13 24 13z" fill="#F7C928"/></svg></span> Regalo extra al inscribirte · Cierre del día · Espíritu de la Navidad ★</span>
+          <h2>Carta de manifestación 2027: tu regalo extra de cierre 🎁</h2>
+          <p class="lead">El 21 de diciembre llega el Espíritu de la Navidad, el día de pedir con el corazón y soltar lo que ya cumplió su ciclo. Por eso, además de todo lo del curso, preparé este regalo extra para ti: apenas confirmas tu cupo, te envío tu Carta de manifestación 2027 en PDF imprimible, para que llegues al curso con ella y cerremos el día escribiéndola juntas.</p>
+        </div>
+        <div class="flyer-stage">
+          <div class="flyer" style="padding:0;background:#fff">
+            <span class="gift-sticker"><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="20" width="30" height="22" rx="3" fill="#E10FC5"/><rect x="6" y="13" width="36" height="8" rx="3" fill="#6D28D9"/><rect x="21" y="13" width="6" height="29" fill="#F7C928"/><path d="M24 13c-6 0-9-2-9-5 0-2.5 3.5-3.5 6-1.5C23 8.5 24 13 24 13zM24 13c6 0 9-2 9-5 0-2.5-3.5-3.5-6-1.5C25 8.5 24 13 24 13z" fill="#F7C928"/></svg></span> Regalo extra</span>
+            <img src="assets/carta-manifestacion.png" alt="Flyer Mi Carta de Manifestación 2027 con un sobre morado abierto y la carta 2027" style="width:100%;height:100%;object-fit:cover;border-radius:8px;display:block">
+          </div>
+        </div>
+      </div>
+      <div class="letter-parts">
+        <div class="letter-part"><div class="n">1</div><h3>AGRADEZCO</h3><p>Un espacio para reconocer lo que el 2026 te dejó.</p></div>
+        <div class="letter-part"><div class="n">2</div><h3>SUELTO</h3><p>Un espacio para dejar atrás lo que ya no debe seguir contigo.</p></div>
+        <div class="letter-part"><div class="n">3</div><h3>MANIFIESTO</h3><p>Un espacio para escribir tu 2027 como quieres vivirlo.</p></div>
+      </div>
+      <p style="margin-top:22px;color:#ddd0ff;font-weight:500">🔒 La carta completa. Tu marca nueva y tu carta nacen el mismo día.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRECIO -->
+<section class="section" id="precio" style="padding-top:8px">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">Precio · Online en vivo · Sin límite de ciudad</span>
+      <h2>Ahora que viste todo lo que te llevas: un solo precio, sin letra pequeña</h2>
+    </div>
+    <div class="price-grid">
+      <div class="price-card">
+        <div style="font-weight:800;letter-spacing:.05em;font-size:.85rem;color:#d9ccff">PRECIO DE LANZAMIENTO</div>
+        <div class="old">$30 precio regular</div>
+        <div class="new">$20</div>
+        <span class="off">33% DE DESCUENTO · $10 MENOS</span>
+        <ul class="incl">
+          <li>✓ 8 horas en vivo con práctica en cada bloque</li>
+          <li>✓ 5 piezas terminadas de tu negocio</li>
+          <li>✓ 5 bancos: 200 ganchos, 90 ideas y 100 prompts</li>
+          <li>✓ Kit digital completo de 15 recursos con QR</li>
+          <li>✓ Certificado digital al terminar</li>
+          <li>✓ Carta de manifestación 2027</li>
+          <li>✓ Seguimiento hasta el Día 30</li>
+        </ul>
+        <a class="btn btn-wa" href="https://wa.me/584228822885?text=Hola%2C%20quiero%20reservar%20mi%20cupo%20en%20TU%20MARCA%2C%20EN%20MODO%20PRO.%20Palabra%3A%20MARCA" target="_blank" rel="noopener">Escribir MARCA por WhatsApp</a>
+        <p class="price-note">Cancela $20 por pago móvil (también transferencia, Binance o efectivo) y recibe tu acceso al aula en vivo. Al confirmar tu cupo recibes por WhatsApp tu acceso, el enlace al kit digital con QR y tu certificado al terminar.</p>
+      </div>
+      <div>
+        <div class="info-card">
+          <h3><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 4l14 5v11c0 10-6 18-14 22C16 38 10 30 10 20V9z" fill="#14B8A6"/><path d="M16 24l6 6 11-12" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Qué debes tener para el curso</h3>
+          <ul class="check-list">
+            <li><span class="ic">✓</span>Conexión a internet estable y un lugar tranquilo</li>
+            <li><span class="ic">✓</span>Laptop o celular cargado</li>
+            <li><span class="ic">✓</span>Cuenta de Gmail y ChatGPT creadas</li>
+            <li><span class="ic">✓</span>CapCut instalado</li>
+            <li><span class="ic">✓</span>Fotos de tus productos, tus trabajos o tu servicio: lo que vendes u ofreces</li>
+            <li><span class="ic">✓</span>Tu logo actual, si tienes uno</li>
+            <li><span class="ic">✓</span>Audífonos y un producto, servicio o cupo que quieras vender con el contenido que vas a crear</li>
+          </ul>
+          <p style="margin-top:12px;color:var(--muted);font-weight:500;font-size:.92rem">Sin traslados, sin materiales que comprar: solo tu laptop o tu celular y tus ganas.</p>
+        </div>
+        <div class="info-card" style="margin-bottom:0">
+          <h3><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="9" width="36" height="33" rx="6" fill="#fff" stroke="#6D28D9" stroke-width="2.5"/><path d="M6 15a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v4H6z" fill="#6D28D9"/><circle cx="15" cy="28" r="3" fill="#E10FC5"/><circle cx="24" cy="28" r="3" fill="#F7C928"/><circle cx="33" cy="28" r="3" fill="#14B8A6"/><circle cx="15" cy="36" r="3" fill="#F7C928"/><circle cx="24" cy="36" r="3" fill="#6D28D9"/></svg></span> El curso no termina con el certificado: <strong>30 DÍAS DE SEGUIMIENTO</strong></h3>
+          <p style="margin-top:6px;color:var(--muted);font-weight:500;font-size:.92rem">Seguimiento hasta el Día 30.</p>
+          <div class="follow">
+            <div class="f"><b>Día 1</b><span>Curso completo, agradecimiento, fotos, certificado, kit digital y encuesta de satisfacción.</span></div>
+            
+            <div class="f"><b>Día 7</b><span>Cierre del reto: qué hiciste con las herramientas en una semana + tu primera acción de la carta.</span></div>
+            
+            <div class="f"><b>Día 15</b><span>Supervisión de cuentas y avance de lo aprendido en clases, atención de asesorías personalizadas.</span></div>
+            <div class="f"><b>Día 30</b><span>Finalización del seguimiento y premio a la mejor cuenta 🎁</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="section" id="testimonios" style="padding-top:8px">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">Testimonios</span>
+      <h2>Lo que dicen las que ya aprendieron conmigo</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="wa-bubble">
+        <p class="wa-name c1">Génesis Navarro</p>
+        <p class="wa-text">Excelente, me gustó su dedicación, está al pendiente de todo, me gusta porque no es solo dictar un curso y ya, sino que de verdad le pone empeño y se logra lo que queremos aprender</p>
+        <div class="wa-meta"><span>9:26 a. m.</span><svg viewBox="0 0 18 12" width="18" height="12" aria-hidden="true"><path d="M1.2 6.4 4.9 10.1 12.3 1.5" fill="none" stroke="#53bdeb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.3 10.1 8.9 11.6 16.3 3" fill="none" stroke="#53bdeb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="wa-bubble">
+        <p class="wa-name c2">Dalvys Vanessa Fernández</p>
+        <p class="wa-text">Me encantó la capacitación! Además de divertida estuvo muy completa y didáctica, información clara y concisa para aplicar de una! 💜💪🏻 lo recomiendo a otros emprendedores</p>
+        <div class="wa-meta"><span>10:14 a. m.</span><svg viewBox="0 0 18 12" width="18" height="12" aria-hidden="true"><path d="M1.2 6.4 4.9 10.1 12.3 1.5" fill="none" stroke="#53bdeb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.3 10.1 8.9 11.6 16.3 3" fill="none" stroke="#53bdeb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="wa-bubble">
+        <p class="wa-name c3">Antonieta Boada</p>
+        <p class="wa-text">La profesora es súper empática, amable y cariñosa, atenta a todas y cada una en todo momento. Realmente se nota el interés para que todas aprendieramos todos los contenidos. Super satisfecha, gracias por la paciencia y su ética profesional.</p>
+        <div class="wa-meta"><span>11:02 a. m.</span><svg viewBox="0 0 18 12" width="18" height="12" aria-hidden="true"><path d="M1.2 6.4 4.9 10.1 12.3 1.5" fill="none" stroke="#53bdeb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.3 10.1 8.9 11.6 16.3 3" fill="none" stroke="#53bdeb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA TI -->
+<section class="section" id="para-ti" style="padding-top:8px">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">Sé honesta contigo</span>
+      <h2>Fran, pero ¿cómo sé si esto es para mí?</h2>
+    </div>
+    <div class="vs">
+      <div class="vs-card to">
+        <h3><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="18" fill="#22C55E" stroke="#15803D" stroke-width="2.2"/><path d="M15.5 24.8l6 6L33 18.5" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Es para ti si…</h3>
+        <ul class="vs-list">
+          <li><span class="ic">✓</span>Ya vendes un producto o un servicio con tu emprendimiento</li>
+          <li><span class="ic">✓</span>Tu trabajo es bueno, pero en fotos no se ve así y eso te está costando clientes</li>
+          <li><span class="ic">✓</span>Publicas cada vez con colores y letras distintas, o llevas semanas sin publicar por falta de tiempo</li>
+          <li><span class="ic">✓</span>Te da pena cobrar lo que vale tu trabajo</li>
+          <li><span class="ic">✓</span>Quieres dejar de depender de un diseñador para cada idea y resolver tu contenido tú misma</li>
+          <li><span class="ic">✓</span>Eres principiante en diseño e IA: no necesitas saber diseñar ni dominar ninguna herramienta</li>
+        </ul>
+      </div>
+      <div class="vs-card from">
+        <h3>✕ No es para ti si…</h3>
+        <ul class="vs-list">
+          <li><span class="ic">✕</span>Todavía no tienes un emprendimiento vendiendo: este curso trabaja sobre tu negocio real, con tus productos y tus fotos</li>
+          <li><span class="ic">✕</span>Buscas sentarte a mirar una clase sin hacer nada: aquí cada módulo termina con una pieza creada por ti</li>
+          <li><span class="ic">✕</span>Esperas que la IA haga todo sola: la IA te ayuda, pero las manos, el gusto y el criterio son los tuyos</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq" style="padding-top:8px">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">Preguntas frecuentes</span>
+      <h2>Lo que todas preguntan antes de reservar</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq"><h3><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="9" width="30" height="30" rx="6" fill="#fff" stroke="#6D28D9" stroke-width="2.5"/><path d="M6 15a6 6 0 0 1 6-6h18a6 6 0 0 1 6 6v4H6z" fill="#6D28D9"/><circle cx="34" cy="34" r="9" fill="#E10FC5"/><path d="M30 34h4l5-5M34 30v8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span> ¿Cuándo es y dónde?</h3><p>El lunes 21 de diciembre de 2026. Es online en vivo, por videollamada y grupal: participas desde donde estés, sin límite de ciudad.</p></div>
+      <div class="faq"><h3><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="7" width="28" height="34" rx="4" fill="#fff" stroke="#6D28D9" stroke-width="2.4"/><path d="M17 16h14M17 22h14" stroke="#CBD5E1" stroke-width="2.4" stroke-linecap="round"/><path d="M24 38V29" stroke="#0F766E" stroke-width="2.6" stroke-linecap="round"/><path d="M24 29c0-5-4-7-8-7 .5 5 3.5 7 8 7ZM24 27c0-5 4-7 8-7-.5 5-3.5 7-8 7Z" fill="#14B8A6"/></svg></span> No sé nada de diseño ni de inteligencia artificial, ¿puedo entrar?</h3><p>Sí. El curso es nivel principiante: no necesitas saber diseñar ni dominar la IA. Todo se trabaja paso a paso, con práctica en cada módulo y ejemplos de emprendimientos reales como el tuyo.</p></div>
+      <div class="faq"><h3><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="13" width="36" height="24" rx="6" fill="#6D28D9"/><path d="M6 19h36" stroke="#4B1178" stroke-width="2"/><rect x="29" y="24" width="10" height="7" rx="2" fill="#F7C928"/><circle cx="34" cy="27.5" r="1.6" fill="#4B1178"/><rect x="10" y="6" width="16" height="8" rx="4" fill="#22C55E"/><text x="13.5" y="12.2" font-family="Montserrat,sans-serif" font-size="6.5" font-weight="900" fill="#fff">GRATIS</text></svg></span> ¿Tengo que cancelar suscripciones o herramientas caras?</h3><p>No. Todo se trabaja con cuentas gratuitas de ChatGPT / Gemini y CapCut. Nadie necesita cancelar 5 suscripciones para hacer el curso.</p></div>
+      <div class="faq"><h3><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="11" y="10" width="26" height="32" rx="7" fill="#F59E0B"/><rect x="17" y="5" width="14" height="8" rx="4" fill="#6D28D9"/><rect x="16" y="20" width="16" height="11" rx="3" fill="#FFF8E1"/><path d="M19 25l2.5 2.5L26 23" stroke="#14B8A6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="16" r="5" fill="#E10FC5"/><path d="M36 16h4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span> ¿Qué necesito tener listo para el curso?</h3><p>Conexión a internet estable, laptop o celular cargado, tus cuentas de Gmail y ChatGPT creadas, CapCut instalado, fotos de tus productos y trabajos, tu logo actual si tienes uno, y audífonos. Sin traslados y sin materiales que comprar.</p></div>
+      <div class="faq"><h3><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="13" y="5" width="22" height="38" rx="6" fill="#34106B"/><rect x="16" y="10" width="16" height="22" rx="2" fill="#DCFCE7"/><path d="M19 24c1-5 4-7 5-7s4 2 5 7c.6 3-1 6-5 9-4-3-5.6-6-5-9Z" fill="#22C55E"/><circle cx="24" cy="39" r="1.8" fill="#F7C928"/><rect x="34" y="28" width="11" height="8" rx="2" fill="#F7C928"/><text x="36.2" y="34" font-family="Montserrat,sans-serif" font-size="7" font-weight="900" fill="#4B1178">$</text></svg></span> ¿Cómo reservo mi cupo y cómo cancelo?</h3><p>Escribes la palabra <strong>MARCA</strong> por WhatsApp y te paso los datos. Cancelas los $20 del precio de lanzamiento por pago móvil —también acepto transferencia, Binance o efectivo— y recibes tu acceso al aula en vivo.</p></div>
+      <div class="faq"><h3><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="21" width="32" height="20" rx="3" fill="#E10FC5"/><rect x="5" y="14" width="38" height="8" rx="3" fill="#6D28D9"/><rect x="21" y="14" width="6" height="27" fill="#F7C928"/><circle cx="15" cy="31" r="3" fill="#fff" opacity=".85"/><circle cx="33" cy="31" r="3" fill="#fff" opacity=".85"/><path d="M24 14c-5 0-8-2-8-4.5C16 7 19.5 6.5 22 8.5 23.5 10 24 14 24 14zM24 14c5 0 8-2 8-4.5C32 7 28.5 6.5 26 8.5 24.5 10 24 14 24 14z" fill="#F7C928"/></svg></span> ¿Qué recibo cuando me inscribo?</h3><p>Tu acceso a las 8 horas en vivo, el kit digital completo de 15 recursos con código QR, la Carta de manifestación 2027 como bonus al confirmar tu cupo, tu certificado digital al terminar y el seguimiento hasta el Día 30.</p></div>
+      <div class="faq"><h3><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 17L12 7h24l3 10" fill="#E10FC5"/><path d="M8 17h32v3a5 5 0 0 1-10 0 5 5 0 0 1-10 0 5 5 0 0 1-10 0 5 5 0 0 1-2-3z" fill="#F7C928"/><rect x="11" y="22" width="26" height="19" rx="2" fill="#fff" stroke="#4B1178" stroke-width="2"/><path d="M16 36V29l4-3 4 3v7M28 27h6M28 32h6" stroke="#6D28D9" stroke-width="2" stroke-linecap="round"/></svg></span> ¿Mi emprendimiento es de servicios, ropa, asesorías u otro rubro, me sirve?</h3><p>Sí. Este curso es para emprendedoras en general, vendas lo que vendas: productos, servicios, ropa, asesorías o cualquier otro rubro. Cada ejercicio se hace con tu producto o servicio real, y los ejemplos se adaptan a tu negocio.</p></div>
+      <div class="faq"><h3><span class="fic-wrap" aria-hidden="true"><svg class="fic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="21" cy="21" r="14" fill="#6D28D9"/><path d="M14 30l-3 9 11-5" fill="#6D28D9"/><circle cx="16" cy="21" r="1.8" fill="#fff"/><circle cx="21" cy="21" r="1.8" fill="#F7C928"/><circle cx="26" cy="21" r="1.8" fill="#fff"/><circle cx="37" cy="35" r="8" fill="#22C55E"/><path d="M33 35c0 3 3 6 6 6l1-3-3-1-1.5 1.5A8 8 0 0 1 33.5 36L35 34.5l-1-3-3 1c0 1 0 1.7 0 2.5z" fill="#fff" transform="scale(.85) translate(6,6)"/></svg></span> ¿Y si tengo otra duda?</h3><p>Escríbeme por WhatsApp al +58 422 882 2885 y te respondo yo misma, sin intermediarios.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT + FINAL -->
+<section class="section" style="padding-top:8px">
+  <div class="wrap">
+    <div class="about">
+      <div style="width:200px;max-width:100%"><img src="assets/franyeli-perfil.jpg" alt="Franyeli Gutiérrez con su franela blanca del logo de su marca" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;display:block"></div>
+      <div>
+        <h3 style="font-size:1.35rem">Tu profesora: Franyeli Gutiérrez · @Soyfrancreativa</h3>
+        <p>TSU en Diseño Gráfico (+10 años) y TSU en Publicidad y Mercadeo (+7 años). Enseño IA para emprendedores con un método simple: cada módulo termina con una pieza de tu negocio creada, no con apuntes.</p>
+      </div>
+    </div>
+    <div class="final" style="margin-top:22px">
+      <h2>Tu marca en 2027 empieza hoy, no en enero</h2>
+      <p>Lunes 21 de diciembre de 2026 · Online en vivo, grupal, desde donde estés. Sales con el logo, el Brand Kit, el post, el carrusel y el reel hechos con tu trabajo real… y el 2027 ya listo.</p>
+      <a class="btn btn-yellow" href="https://wa.me/584228822885?text=Hola%2C%20quiero%20reservar%20mi%20cupo%20en%20TU%20MARCA%2C%20EN%20MODO%20PRO.%20Palabra%3A%20MARCA" target="_blank" rel="noopener">Reservar mi cupo por $20 →</a>
+      <p style="font-size:.88rem">Cancelas los $20 del precio de lanzamiento por distintos métodos de pago: Binance, efectivo o pago móvil y recibes tu acceso al aula en vivo.</p>
+    </div>
+    <footer>
+      <p><strong>TU MARCA, EN MODO PRO</strong> · Pensum oficial v3 · Por <a href="https://wa.me/584228822885" target="_blank" rel="noopener">Franyeli Gutiérrez · @Soyfrancreativa</a> · WhatsApp +58 422 882 2885</p>
+      <p style="margin-top:6px">Capacitación online en vivo · Lunes 21 de diciembre de 2026 · Precio de lanzamiento $20 (antes $30)</p>
+    </footer>
+  </div>
+</section>
+
+<a class="float-wa" href="https://wa.me/584228822885?text=Hola%2C%20quiero%20reservar%20mi%20cupo%20en%20TU%20MARCA%2C%20EN%20MODO%20PRO.%20Palabra%3A%20MARCA" target="_blank" rel="noopener" aria-label="Reservar por WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>
+</a>
+
+<script>
+// Countdown to Mon Dec 21, 2026 09:00 Venezuela time (UTC-4)
+(function(){
+  var target = new Date('2026-12-21T09:00:00-04:00').getTime();
+  var dEl=document.getElementById('cd-d'),hEl=document.getElementById('cd-h'),mEl=document.getElementById('cd-m'),sEl=document.getElementById('cd-s');
+  function pad(n){return String(n).padStart(2,'0');}
+  function tick(){
+    var diff = target - Date.now();
+    if(diff<=0){ dEl.textContent='0'; hEl.textContent='00'; mEl.textContent='00'; sEl.textContent='00'; return; }
+    var d=Math.floor(diff/86400000), h=Math.floor(diff%86400000/3600000), m=Math.floor(diff%3600000/60000), s=Math.floor(diff%60000/1000);
+    dEl.textContent=d; hEl.textContent=pad(h); mEl.textContent=pad(m); sEl.textContent=pad(s);
+    setTimeout(tick,1000);
+  }
+  tick();
+})();
+// Tabs (generic: buttons with data-tab within same section)
+document.querySelectorAll('.tabs').forEach(function(group){
+  var btns = group.querySelectorAll('.tab-btn');
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      btns.forEach(function(b){ b.setAttribute('aria-selected','false'); document.getElementById(b.getAttribute('data-tab')).classList.remove('active'); });
+      btn.setAttribute('aria-selected','true');
+      document.getElementById(btn.getAttribute('data-tab')).classList.add('active');
+    });
+  });
+});
+// Copy prompt buttons
+document.querySelectorAll('.copy-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var el = document.getElementById(btn.getAttribute('data-copy'));
+    if(!el) return;
+    var text = el.textContent.trim();
+    function done(){ var old=btn.textContent; btn.textContent='✓ ¡Copiado! Pégalo en ChatGPT o Gemini'; btn.classList.add('copied'); setTimeout(function(){ btn.textContent=old; btn.classList.remove('copied'); },2600); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); }); } else { fallback(); }
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(ta); }
+  });
+});
+// Hook explorer (real hooks from the v3 bank, sample of 5 per category)
+var HOOKS = {
+  dolor: ['Tu trabajo es buenísimo, pero en la foto se ve como cualquiera.','Lo que ofreces es de calidad y en tu Instagram se ve oscuro y borroso.','Le dedicas horas a tu negocio… y cobras como si fuera un favor.'],
+  curiosidad: ['El truco que hace que tu trabajo se vea profesional en fotos.','Nadie te dice esto cuando pones tus precios… y pierdes plata.','Esto es lo que hace que tu cliente vuelva una y otra vez.'],
+  promesa: ['Una foto de tu trabajo que sí vende, con solo tu celular y luz natural.','7 días de historias para vender tus productos o servicios, en 1 hora con IA.','Tu logo y tus colores listos en un día, sin pagarle a un diseñador.'],
+  historia: ['Yo también regalaba mi trabajo para que me conocieran.','Empecé mi negocio desde un rincón de mi casa.','Mi primer trabajo me tomó todo el día… y casi lo regalo.'],
+  pregunta: ['¿Cobras lo que vale tu trabajo o solo sumas los costos?','¿Tu cliente sabe cómo cuidar lo que te compra? Cuéntalo tú.','¿Con cuántos días de anticipación hay que pedirte algo? Cuéntalo, porque nadie lo adivina.']
+};
+var hookList = document.getElementById('hookList');
+function renderHooks(cat){
+  hookList.innerHTML = HOOKS[cat].map(function(h,i){ return '<li><span>'+(i+1)+'.</span>'+h+'</li>'; }).join('');
+}
+renderHooks('dolor');
+document.querySelectorAll('.hook-chip').forEach(function(chip){
+  chip.addEventListener('click', function(){
+    document.querySelectorAll('.hook-chip').forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+    chip.setAttribute('aria-pressed','true');
+    renderHooks(chip.getAttribute('data-cat'));
+  });
+});
+// Reel de alumna: sin autoplay si el sistema pide reducir el movimiento
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.reel-video').forEach(function(v){ v.removeAttribute('autoplay'); v.pause(); });
+}
+</script>
+</body>
+</html>
